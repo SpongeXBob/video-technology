@@ -1,0 +1,1239 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "rate": "+6%",
+  "totalSec": 56.148,
+  "totalFrames": 1685,
+  "scenes": {
+    "hook": {
+      "startFrame": 0,
+      "endFrame": 246,
+      "durationFrames": 246
+    },
+    "skinner": {
+      "startFrame": 246,
+      "endFrame": 504,
+      "durationFrames": 258
+    },
+    "fixed": {
+      "startFrame": 504,
+      "endFrame": 840,
+      "durationFrames": 336
+    },
+    "variable": {
+      "startFrame": 840,
+      "endFrame": 1386,
+      "durationFrames": 546
+    },
+    "outro": {
+      "startFrame": 1386,
+      "endFrame": 1685,
+      "durationFrames": 299
+    }
+  },
+  "beats": [
+    {
+      "id": "b01_hook_a",
+      "scene": "hook",
+      "text": "你刷短视频停不下来，根本不是意志力差，",
+      "highlights": [
+        "停不下来",
+        "意志力差"
+      ],
+      "audioFile": "audio/b01_hook_a.mp3",
+      "startSec": 0.3,
+      "endSec": 4.044,
+      "durationSec": 3.744,
+      "startFrame": 9,
+      "endFrame": 122,
+      "durationFrames": 113,
+      "words": [
+        {
+          "text": "你",
+          "startSec": 0.3972,
+          "endSec": 0.5269,
+          "startFrame": 12,
+          "endFrame": 16
+        },
+        {
+          "text": "刷短",
+          "startSec": 0.5269,
+          "endSec": 0.8453,
+          "startFrame": 16,
+          "endFrame": 25
+        },
+        {
+          "text": "视频",
+          "startSec": 0.8571,
+          "endSec": 1.2227,
+          "startFrame": 26,
+          "endFrame": 37
+        },
+        {
+          "text": "停",
+          "startSec": 1.2462,
+          "endSec": 1.3877,
+          "startFrame": 37,
+          "endFrame": 42
+        },
+        {
+          "text": "不",
+          "startSec": 1.3877,
+          "endSec": 1.4584,
+          "startFrame": 42,
+          "endFrame": 44
+        },
+        {
+          "text": "下来",
+          "startSec": 1.4585,
+          "endSec": 1.9656,
+          "startFrame": 44,
+          "endFrame": 59
+        },
+        {
+          "text": "根本",
+          "startSec": 2.2014,
+          "endSec": 2.5316,
+          "startFrame": 66,
+          "endFrame": 76
+        },
+        {
+          "text": "不是",
+          "startSec": 2.5434,
+          "endSec": 2.7792,
+          "startFrame": 76,
+          "endFrame": 83
+        },
+        {
+          "text": "意志",
+          "startSec": 2.8028,
+          "endSec": 3.0504,
+          "startFrame": 84,
+          "endFrame": 92
+        },
+        {
+          "text": "力差",
+          "startSec": 3.0622,
+          "endSec": 3.4867,
+          "startFrame": 92,
+          "endFrame": 105
+        }
+      ]
+    },
+    {
+      "id": "b02_hook_b",
+      "scene": "hook",
+      "text": "而是你的大脑，被装进了一台老虎机里。",
+      "highlights": [
+        "大脑",
+        "老虎机"
+      ],
+      "audioFile": "audio/b02_hook_b.mp3",
+      "startSec": 4.244,
+      "endSec": 7.868,
+      "durationSec": 3.624,
+      "startFrame": 127,
+      "endFrame": 236,
+      "durationFrames": 109,
+      "words": [
+        {
+          "text": "而是",
+          "startSec": 4.3412,
+          "endSec": 4.6714,
+          "startFrame": 130,
+          "endFrame": 140
+        },
+        {
+          "text": "你",
+          "startSec": 4.6832,
+          "endSec": 4.8129,
+          "startFrame": 140,
+          "endFrame": 144
+        },
+        {
+          "text": "的",
+          "startSec": 4.8129,
+          "endSec": 4.8954,
+          "startFrame": 144,
+          "endFrame": 147
+        },
+        {
+          "text": "大脑",
+          "startSec": 4.9072,
+          "endSec": 5.3907,
+          "startFrame": 147,
+          "endFrame": 162
+        },
+        {
+          "text": "被",
+          "startSec": 5.6265,
+          "endSec": 5.8034,
+          "startFrame": 169,
+          "endFrame": 174
+        },
+        {
+          "text": "装",
+          "startSec": 5.8034,
+          "endSec": 6.0274,
+          "startFrame": 174,
+          "endFrame": 181
+        },
+        {
+          "text": "进",
+          "startSec": 6.0275,
+          "endSec": 6.1454,
+          "startFrame": 181,
+          "endFrame": 184
+        },
+        {
+          "text": "了",
+          "startSec": 6.1454,
+          "endSec": 6.2161,
+          "startFrame": 184,
+          "endFrame": 186
+        },
+        {
+          "text": "一",
+          "startSec": 6.228,
+          "endSec": 6.3341,
+          "startFrame": 187,
+          "endFrame": 190
+        },
+        {
+          "text": "台",
+          "startSec": 6.3341,
+          "endSec": 6.4756,
+          "startFrame": 190,
+          "endFrame": 194
+        },
+        {
+          "text": "老虎机",
+          "startSec": 6.4992,
+          "endSec": 7.136,
+          "startFrame": 195,
+          "endFrame": 214
+        },
+        {
+          "text": "里",
+          "startSec": 7.136,
+          "endSec": 7.3365,
+          "startFrame": 214,
+          "endFrame": 220
+        }
+      ]
+    },
+    {
+      "id": "b03_skinner_a",
+      "scene": "skinner",
+      "text": "心理学家斯金纳做过一个著名实验：",
+      "highlights": [
+        "斯金纳",
+        "著名实验"
+      ],
+      "audioFile": "audio/b03_skinner_a.mp3",
+      "startSec": 8.318,
+      "endSec": 11.726,
+      "durationSec": 3.408,
+      "startFrame": 250,
+      "endFrame": 353,
+      "durationFrames": 103,
+      "words": [
+        {
+          "text": "心理学",
+          "startSec": 8.4152,
+          "endSec": 8.9341,
+          "startFrame": 252,
+          "endFrame": 268
+        },
+        {
+          "text": "家",
+          "startSec": 8.934,
+          "endSec": 9.0991,
+          "startFrame": 268,
+          "endFrame": 273
+        },
+        {
+          "text": "斯金纳",
+          "startSec": 9.1227,
+          "endSec": 9.7241,
+          "startFrame": 274,
+          "endFrame": 292
+        },
+        {
+          "text": "做",
+          "startSec": 9.8185,
+          "endSec": 9.9954,
+          "startFrame": 295,
+          "endFrame": 300
+        },
+        {
+          "text": "过",
+          "startSec": 9.9954,
+          "endSec": 10.0897,
+          "startFrame": 300,
+          "endFrame": 303
+        },
+        {
+          "text": "一个",
+          "startSec": 10.1015,
+          "endSec": 10.2902,
+          "startFrame": 303,
+          "endFrame": 309
+        },
+        {
+          "text": "著名",
+          "startSec": 10.3137,
+          "endSec": 10.6675,
+          "startFrame": 309,
+          "endFrame": 320
+        },
+        {
+          "text": "实验",
+          "startSec": 10.6793,
+          "endSec": 11.1628,
+          "startFrame": 320,
+          "endFrame": 335
+        }
+      ]
+    },
+    {
+      "id": "b04_skinner_b",
+      "scene": "skinner",
+      "text": "把两只鸽子放进箱子，啄一下按钮，就会掉出食物。",
+      "highlights": [
+        "两只鸽子",
+        "按钮",
+        "食物"
+      ],
+      "audioFile": "audio/b04_skinner_b.mp3",
+      "startSec": 11.906,
+      "endSec": 16.586,
+      "durationSec": 4.68,
+      "startFrame": 357,
+      "endFrame": 498,
+      "durationFrames": 141,
+      "words": [
+        {
+          "text": "把",
+          "startSec": 12.0032,
+          "endSec": 12.1447,
+          "startFrame": 360,
+          "endFrame": 364
+        },
+        {
+          "text": "两只",
+          "startSec": 12.1565,
+          "endSec": 12.4631,
+          "startFrame": 365,
+          "endFrame": 374
+        },
+        {
+          "text": "鸽子",
+          "startSec": 12.4749,
+          "endSec": 12.8169,
+          "startFrame": 374,
+          "endFrame": 385
+        },
+        {
+          "text": "放进",
+          "startSec": 12.8404,
+          "endSec": 13.1352,
+          "startFrame": 385,
+          "endFrame": 394
+        },
+        {
+          "text": "箱子",
+          "startSec": 13.147,
+          "endSec": 13.6305,
+          "startFrame": 394,
+          "endFrame": 409
+        },
+        {
+          "text": "啄",
+          "startSec": 13.8664,
+          "endSec": 14.0551,
+          "startFrame": 416,
+          "endFrame": 422
+        },
+        {
+          "text": "一下",
+          "startSec": 14.055,
+          "endSec": 14.3144,
+          "startFrame": 422,
+          "endFrame": 429
+        },
+        {
+          "text": "按钮",
+          "startSec": 14.3263,
+          "endSec": 14.7744,
+          "startFrame": 430,
+          "endFrame": 443
+        },
+        {
+          "text": "就",
+          "startSec": 14.9631,
+          "endSec": 15.1046,
+          "startFrame": 449,
+          "endFrame": 453
+        },
+        {
+          "text": "会",
+          "startSec": 15.1046,
+          "endSec": 15.2343,
+          "startFrame": 453,
+          "endFrame": 457
+        },
+        {
+          "text": "掉出",
+          "startSec": 15.2579,
+          "endSec": 15.5645,
+          "startFrame": 458,
+          "endFrame": 467
+        },
+        {
+          "text": "食物",
+          "startSec": 15.5645,
+          "endSec": 16.048,
+          "startFrame": 467,
+          "endFrame": 481
+        }
+      ]
+    },
+    {
+      "id": "b05_fixed_a",
+      "scene": "fixed",
+      "text": "第一组是每次啄都给糖。结果很快，鸽子就无聊了。",
+      "highlights": [
+        "每次啄都给糖",
+        "无聊"
+      ],
+      "audioFile": "audio/b05_fixed_a.mp3",
+      "startSec": 16.936,
+      "endSec": 22.096,
+      "durationSec": 5.16,
+      "startFrame": 508,
+      "endFrame": 663,
+      "durationFrames": 155,
+      "words": [
+        {
+          "text": "第一",
+          "startSec": 17.0332,
+          "endSec": 17.328,
+          "startFrame": 511,
+          "endFrame": 520
+        },
+        {
+          "text": "组",
+          "startSec": 17.328,
+          "endSec": 17.5756,
+          "startFrame": 520,
+          "endFrame": 527
+        },
+        {
+          "text": "是",
+          "startSec": 17.5992,
+          "endSec": 17.7171,
+          "startFrame": 528,
+          "endFrame": 532
+        },
+        {
+          "text": "每",
+          "startSec": 17.7289,
+          "endSec": 17.9294,
+          "startFrame": 532,
+          "endFrame": 538
+        },
+        {
+          "text": "次",
+          "startSec": 17.9294,
+          "endSec": 18.1181,
+          "startFrame": 538,
+          "endFrame": 544
+        },
+        {
+          "text": "啄",
+          "startSec": 18.1299,
+          "endSec": 18.3068,
+          "startFrame": 544,
+          "endFrame": 549
+        },
+        {
+          "text": "都",
+          "startSec": 18.3303,
+          "endSec": 18.46,
+          "startFrame": 550,
+          "endFrame": 554
+        },
+        {
+          "text": "给",
+          "startSec": 18.46,
+          "endSec": 18.6015,
+          "startFrame": 554,
+          "endFrame": 558
+        },
+        {
+          "text": "糖",
+          "startSec": 18.6016,
+          "endSec": 18.92,
+          "startFrame": 558,
+          "endFrame": 568
+        },
+        {
+          "text": "结果",
+          "startSec": 19.4478,
+          "endSec": 19.7544,
+          "startFrame": 583,
+          "endFrame": 593
+        },
+        {
+          "text": "很快",
+          "startSec": 19.7662,
+          "endSec": 20.2615,
+          "startFrame": 593,
+          "endFrame": 608
+        },
+        {
+          "text": "鸽子",
+          "startSec": 20.5209,
+          "endSec": 20.8039,
+          "startFrame": 616,
+          "endFrame": 624
+        },
+        {
+          "text": "就",
+          "startSec": 20.8157,
+          "endSec": 20.9336,
+          "startFrame": 624,
+          "endFrame": 628
+        },
+        {
+          "text": "无聊",
+          "startSec": 20.9454,
+          "endSec": 21.3464,
+          "startFrame": 628,
+          "endFrame": 640
+        },
+        {
+          "text": "了",
+          "startSec": 21.3464,
+          "endSec": 21.5586,
+          "startFrame": 640,
+          "endFrame": 647
+        }
+      ]
+    },
+    {
+      "id": "b06_fixed_b",
+      "scene": "fixed",
+      "text": "看上面这条波形，每次都给奖励，多巴胺波峰会迅速变平。",
+      "highlights": [
+        "波形",
+        "每次都给奖励",
+        "迅速变平"
+      ],
+      "audioFile": "audio/b06_fixed_b.mp3",
+      "startSec": 22.316,
+      "endSec": 27.668,
+      "durationSec": 5.352,
+      "startFrame": 669,
+      "endFrame": 830,
+      "durationFrames": 161,
+      "words": [
+        {
+          "text": "看",
+          "startSec": 22.4132,
+          "endSec": 22.6019,
+          "startFrame": 672,
+          "endFrame": 678
+        },
+        {
+          "text": "上面",
+          "startSec": 22.6018,
+          "endSec": 22.873,
+          "startFrame": 678,
+          "endFrame": 686
+        },
+        {
+          "text": "这",
+          "startSec": 22.8849,
+          "endSec": 22.991,
+          "startFrame": 687,
+          "endFrame": 690
+        },
+        {
+          "text": "条",
+          "startSec": 22.991,
+          "endSec": 23.1561,
+          "startFrame": 690,
+          "endFrame": 695
+        },
+        {
+          "text": "波形",
+          "startSec": 23.1679,
+          "endSec": 23.6514,
+          "startFrame": 695,
+          "endFrame": 710
+        },
+        {
+          "text": "每次",
+          "startSec": 23.8518,
+          "endSec": 24.2292,
+          "startFrame": 716,
+          "endFrame": 727
+        },
+        {
+          "text": "都",
+          "startSec": 24.241,
+          "endSec": 24.3707,
+          "startFrame": 727,
+          "endFrame": 731
+        },
+        {
+          "text": "给",
+          "startSec": 24.3707,
+          "endSec": 24.4886,
+          "startFrame": 731,
+          "endFrame": 735
+        },
+        {
+          "text": "奖励",
+          "startSec": 24.5004,
+          "endSec": 24.9132,
+          "startFrame": 735,
+          "endFrame": 747
+        },
+        {
+          "text": "多",
+          "startSec": 25.1726,
+          "endSec": 25.3377,
+          "startFrame": 755,
+          "endFrame": 760
+        },
+        {
+          "text": "巴",
+          "startSec": 25.3377,
+          "endSec": 25.5028,
+          "startFrame": 760,
+          "endFrame": 765
+        },
+        {
+          "text": "胺",
+          "startSec": 25.5028,
+          "endSec": 25.6679,
+          "startFrame": 765,
+          "endFrame": 770
+        },
+        {
+          "text": "波峰会",
+          "startSec": 25.6797,
+          "endSec": 26.234,
+          "startFrame": 770,
+          "endFrame": 787
+        },
+        {
+          "text": "迅速",
+          "startSec": 26.2575,
+          "endSec": 26.6113,
+          "startFrame": 788,
+          "endFrame": 798
+        },
+        {
+          "text": "变平",
+          "startSec": 26.6231,
+          "endSec": 27.1066,
+          "startFrame": 799,
+          "endFrame": 813
+        }
+      ]
+    },
+    {
+      "id": "b07_variable_a",
+      "scene": "variable",
+      "text": "但第二组改成了随机掉大奖，这就是变比率强化。",
+      "highlights": [
+        "随机掉大奖",
+        "变比率强化"
+      ],
+      "audioFile": "audio/b07_variable_a.mp3",
+      "startSec": 28.118,
+      "endSec": 32.606,
+      "durationSec": 4.488,
+      "startFrame": 844,
+      "endFrame": 979,
+      "durationFrames": 135,
+      "words": [
+        {
+          "text": "但",
+          "startSec": 28.2152,
+          "endSec": 28.3921,
+          "startFrame": 846,
+          "endFrame": 852
+        },
+        {
+          "text": "第二",
+          "startSec": 28.4038,
+          "endSec": 28.6986,
+          "startFrame": 852,
+          "endFrame": 861
+        },
+        {
+          "text": "组",
+          "startSec": 28.6987,
+          "endSec": 29.0053,
+          "startFrame": 861,
+          "endFrame": 870
+        },
+        {
+          "text": "改成",
+          "startSec": 29.0288,
+          "endSec": 29.3236,
+          "startFrame": 871,
+          "endFrame": 880
+        },
+        {
+          "text": "了",
+          "startSec": 29.3237,
+          "endSec": 29.3944,
+          "startFrame": 880,
+          "endFrame": 882
+        },
+        {
+          "text": "随机",
+          "startSec": 29.418,
+          "endSec": 29.7482,
+          "startFrame": 883,
+          "endFrame": 892
+        },
+        {
+          "text": "掉",
+          "startSec": 29.76,
+          "endSec": 29.9133,
+          "startFrame": 893,
+          "endFrame": 897
+        },
+        {
+          "text": "大奖",
+          "startSec": 29.9133,
+          "endSec": 30.3732,
+          "startFrame": 897,
+          "endFrame": 911
+        },
+        {
+          "text": "这",
+          "startSec": 30.6444,
+          "endSec": 30.8095,
+          "startFrame": 919,
+          "endFrame": 924
+        },
+        {
+          "text": "就",
+          "startSec": 30.8095,
+          "endSec": 30.9392,
+          "startFrame": 924,
+          "endFrame": 928
+        },
+        {
+          "text": "是",
+          "startSec": 30.9392,
+          "endSec": 31.0689,
+          "startFrame": 928,
+          "endFrame": 932
+        },
+        {
+          "text": "变比率",
+          "startSec": 31.0925,
+          "endSec": 31.5406,
+          "startFrame": 933,
+          "endFrame": 946
+        },
+        {
+          "text": "强化",
+          "startSec": 31.5524,
+          "endSec": 32.0595,
+          "startFrame": 947,
+          "endFrame": 962
+        }
+      ]
+    },
+    {
+      "id": "b08_variable_b",
+      "scene": "variable",
+      "text": "就像你刷手机：划过几条普通灰色内容，突然撞上一条金色爆款。",
+      "highlights": [
+        "灰色内容",
+        "金色爆款"
+      ],
+      "audioFile": "audio/b08_variable_b.mp3",
+      "startSec": 32.906,
+      "endSec": 38.762,
+      "durationSec": 5.856,
+      "startFrame": 987,
+      "endFrame": 1163,
+      "durationFrames": 176,
+      "words": [
+        {
+          "text": "就",
+          "startSec": 33.0032,
+          "endSec": 33.1565,
+          "startFrame": 990,
+          "endFrame": 995
+        },
+        {
+          "text": "像",
+          "startSec": 33.1565,
+          "endSec": 33.3216,
+          "startFrame": 995,
+          "endFrame": 1000
+        },
+        {
+          "text": "你",
+          "startSec": 33.3334,
+          "endSec": 33.4277,
+          "startFrame": 1000,
+          "endFrame": 1003
+        },
+        {
+          "text": "刷",
+          "startSec": 33.4277,
+          "endSec": 33.5928,
+          "startFrame": 1003,
+          "endFrame": 1008
+        },
+        {
+          "text": "手机",
+          "startSec": 33.6046,
+          "endSec": 34.0763,
+          "startFrame": 1008,
+          "endFrame": 1022
+        },
+        {
+          "text": "划过",
+          "startSec": 34.3829,
+          "endSec": 34.6777,
+          "startFrame": 1031,
+          "endFrame": 1040
+        },
+        {
+          "text": "几",
+          "startSec": 34.6895,
+          "endSec": 34.831,
+          "startFrame": 1041,
+          "endFrame": 1045
+        },
+        {
+          "text": "条",
+          "startSec": 34.831,
+          "endSec": 35.0786,
+          "startFrame": 1045,
+          "endFrame": 1052
+        },
+        {
+          "text": "普通",
+          "startSec": 35.1022,
+          "endSec": 35.4442,
+          "startFrame": 1053,
+          "endFrame": 1063
+        },
+        {
+          "text": "灰色",
+          "startSec": 35.456,
+          "endSec": 35.7862,
+          "startFrame": 1064,
+          "endFrame": 1074
+        },
+        {
+          "text": "内容",
+          "startSec": 35.798,
+          "endSec": 36.2225,
+          "startFrame": 1074,
+          "endFrame": 1087
+        },
+        {
+          "text": "突然",
+          "startSec": 36.4348,
+          "endSec": 36.7532,
+          "startFrame": 1093,
+          "endFrame": 1103
+        },
+        {
+          "text": "撞上",
+          "startSec": 36.765,
+          "endSec": 37.0598,
+          "startFrame": 1103,
+          "endFrame": 1112
+        },
+        {
+          "text": "一条",
+          "startSec": 37.0716,
+          "endSec": 37.3546,
+          "startFrame": 1112,
+          "endFrame": 1121
+        },
+        {
+          "text": "金色",
+          "startSec": 37.3782,
+          "endSec": 37.7202,
+          "startFrame": 1121,
+          "endFrame": 1132
+        },
+        {
+          "text": "爆款",
+          "startSec": 37.732,
+          "endSec": 38.2155,
+          "startFrame": 1132,
+          "endFrame": 1146
+        }
+      ]
+    },
+    {
+      "id": "b09_variable_c",
+      "scene": "variable",
+      "text": "多巴胺不是看到大奖才分泌，而是在手指上滑前的那一秒，就已经疯狂飙升！",
+      "highlights": [
+        "手指上滑前",
+        "疯狂飙升"
+      ],
+      "audioFile": "audio/b09_variable_c.mp3",
+      "startSec": 39.012,
+      "endSec": 45.828,
+      "durationSec": 6.816,
+      "startFrame": 1170,
+      "endFrame": 1375,
+      "durationFrames": 205,
+      "words": [
+        {
+          "text": "多",
+          "startSec": 39.1092,
+          "endSec": 39.2743,
+          "startFrame": 1173,
+          "endFrame": 1178
+        },
+        {
+          "text": "巴胺",
+          "startSec": 39.2742,
+          "endSec": 39.7341,
+          "startFrame": 1178,
+          "endFrame": 1192
+        },
+        {
+          "text": "不是",
+          "startSec": 39.7578,
+          "endSec": 40.0054,
+          "startFrame": 1193,
+          "endFrame": 1200
+        },
+        {
+          "text": "看到",
+          "startSec": 40.0172,
+          "endSec": 40.3356,
+          "startFrame": 1201,
+          "endFrame": 1210
+        },
+        {
+          "text": "大奖",
+          "startSec": 40.3592,
+          "endSec": 40.713,
+          "startFrame": 1211,
+          "endFrame": 1221
+        },
+        {
+          "text": "才",
+          "startSec": 40.7365,
+          "endSec": 40.8898,
+          "startFrame": 1222,
+          "endFrame": 1227
+        },
+        {
+          "text": "分泌",
+          "startSec": 40.9016,
+          "endSec": 41.3497,
+          "startFrame": 1227,
+          "endFrame": 1240
+        },
+        {
+          "text": "而是",
+          "startSec": 41.6799,
+          "endSec": 41.9511,
+          "startFrame": 1250,
+          "endFrame": 1259
+        },
+        {
+          "text": "在",
+          "startSec": 41.963,
+          "endSec": 42.1281,
+          "startFrame": 1259,
+          "endFrame": 1264
+        },
+        {
+          "text": "手指",
+          "startSec": 42.1516,
+          "endSec": 42.4936,
+          "startFrame": 1265,
+          "endFrame": 1275
+        },
+        {
+          "text": "上滑",
+          "startSec": 42.5054,
+          "endSec": 42.8945,
+          "startFrame": 1275,
+          "endFrame": 1287
+        },
+        {
+          "text": "前",
+          "startSec": 42.8945,
+          "endSec": 43.095,
+          "startFrame": 1287,
+          "endFrame": 1293
+        },
+        {
+          "text": "的",
+          "startSec": 43.095,
+          "endSec": 43.1775,
+          "startFrame": 1293,
+          "endFrame": 1295
+        },
+        {
+          "text": "那",
+          "startSec": 43.1894,
+          "endSec": 43.3309,
+          "startFrame": 1296,
+          "endFrame": 1300
+        },
+        {
+          "text": "一秒",
+          "startSec": 43.3309,
+          "endSec": 43.7672,
+          "startFrame": 1300,
+          "endFrame": 1313
+        },
+        {
+          "text": "就",
+          "startSec": 43.9795,
+          "endSec": 44.0974,
+          "startFrame": 1319,
+          "endFrame": 1323
+        },
+        {
+          "text": "已经",
+          "startSec": 44.1092,
+          "endSec": 44.3922,
+          "startFrame": 1323,
+          "endFrame": 1332
+        },
+        {
+          "text": "疯狂",
+          "startSec": 44.4158,
+          "endSec": 44.805,
+          "startFrame": 1332,
+          "endFrame": 1344
+        },
+        {
+          "text": "飙升",
+          "startSec": 44.8167,
+          "endSec": 45.2648,
+          "startFrame": 1345,
+          "endFrame": 1358
+        }
+      ]
+    },
+    {
+      "id": "b10_outro_a",
+      "scene": "outro",
+      "text": "所以，真正让你停不下来的，从来不是视频有多好看，",
+      "highlights": [
+        "停不下来",
+        "有多好看"
+      ],
+      "audioFile": "audio/b10_outro_a.mp3",
+      "startSec": 46.328,
+      "endSec": 51.224,
+      "durationSec": 4.896,
+      "startFrame": 1390,
+      "endFrame": 1537,
+      "durationFrames": 147,
+      "words": [
+        {
+          "text": "所以",
+          "startSec": 46.4252,
+          "endSec": 46.9205,
+          "startFrame": 1393,
+          "endFrame": 1408
+        },
+        {
+          "text": "真正",
+          "startSec": 47.2152,
+          "endSec": 47.5572,
+          "startFrame": 1416,
+          "endFrame": 1427
+        },
+        {
+          "text": "让",
+          "startSec": 47.569,
+          "endSec": 47.7223,
+          "startFrame": 1427,
+          "endFrame": 1432
+        },
+        {
+          "text": "你",
+          "startSec": 47.7223,
+          "endSec": 47.8048,
+          "startFrame": 1432,
+          "endFrame": 1434
+        },
+        {
+          "text": "停",
+          "startSec": 47.8285,
+          "endSec": 48.0054,
+          "startFrame": 1435,
+          "endFrame": 1440
+        },
+        {
+          "text": "不",
+          "startSec": 48.0054,
+          "endSec": 48.0761,
+          "startFrame": 1440,
+          "endFrame": 1442
+        },
+        {
+          "text": "下来",
+          "startSec": 48.0761,
+          "endSec": 48.5006,
+          "startFrame": 1442,
+          "endFrame": 1455
+        },
+        {
+          "text": "的",
+          "startSec": 48.5006,
+          "endSec": 48.6893,
+          "startFrame": 1455,
+          "endFrame": 1461
+        },
+        {
+          "text": "从来",
+          "startSec": 48.9723,
+          "endSec": 49.3143,
+          "startFrame": 1469,
+          "endFrame": 1479
+        },
+        {
+          "text": "不是",
+          "startSec": 49.3261,
+          "endSec": 49.5383,
+          "startFrame": 1480,
+          "endFrame": 1486
+        },
+        {
+          "text": "视频",
+          "startSec": 49.562,
+          "endSec": 49.8686,
+          "startFrame": 1487,
+          "endFrame": 1496
+        },
+        {
+          "text": "有",
+          "startSec": 49.8922,
+          "endSec": 50.0455,
+          "startFrame": 1497,
+          "endFrame": 1501
+        },
+        {
+          "text": "多",
+          "startSec": 50.0455,
+          "endSec": 50.1988,
+          "startFrame": 1501,
+          "endFrame": 1506
+        },
+        {
+          "text": "好看",
+          "startSec": 50.2105,
+          "endSec": 50.6704,
+          "startFrame": 1506,
+          "endFrame": 1520
+        }
+      ]
+    },
+    {
+      "id": "b11_outro_b",
+      "scene": "outro",
+      "text": "而是“下一条说不定很好看”的赌徒错觉。",
+      "highlights": [
+        "下一条说不定很好看",
+        "赌徒错觉"
+      ],
+      "audioFile": "audio/b11_outro_b.mp3",
+      "startSec": 51.444,
+      "endSec": 54.948,
+      "durationSec": 3.504,
+      "startFrame": 1543,
+      "endFrame": 1649,
+      "durationFrames": 106,
+      "words": [
+        {
+          "text": "而是",
+          "startSec": 51.5412,
+          "endSec": 51.8124,
+          "startFrame": 1546,
+          "endFrame": 1554
+        },
+        {
+          "text": "下",
+          "startSec": 51.836,
+          "endSec": 52.0482,
+          "startFrame": 1555,
+          "endFrame": 1561
+        },
+        {
+          "text": "一条",
+          "startSec": 52.0482,
+          "endSec": 52.3666,
+          "startFrame": 1561,
+          "endFrame": 1571
+        },
+        {
+          "text": "说不定",
+          "startSec": 52.3902,
+          "endSec": 52.8147,
+          "startFrame": 1572,
+          "endFrame": 1584
+        },
+        {
+          "text": "很",
+          "startSec": 52.8383,
+          "endSec": 53.0034,
+          "startFrame": 1585,
+          "endFrame": 1590
+        },
+        {
+          "text": "好看",
+          "startSec": 53.0152,
+          "endSec": 53.4044,
+          "startFrame": 1590,
+          "endFrame": 1602
+        },
+        {
+          "text": "的",
+          "startSec": 53.428,
+          "endSec": 53.4987,
+          "startFrame": 1603,
+          "endFrame": 1605
+        },
+        {
+          "text": "赌徒",
+          "startSec": 53.5223,
+          "endSec": 53.8289,
+          "startFrame": 1606,
+          "endFrame": 1615
+        },
+        {
+          "text": "错觉",
+          "startSec": 53.8407,
+          "endSec": 54.395,
+          "startFrame": 1615,
+          "endFrame": 1632
+        }
+      ]
+    }
+  ]
+}

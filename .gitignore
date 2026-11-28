@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+out/frames/
+out/*.png
+out/test_*
+*.log
+.env
+.env.*
