@@ -8,6 +8,7 @@
     "studio": "remotion studio",
     "build": "remotion bundle",
     "render": "node scripts/render_macos13.mjs",
+    "render:bgm": "node scripts/render_bgm_edition.mjs",
     "upgrade": "remotion upgrade"
   },
   "dependencies": {

@@ -15,6 +15,8 @@ interface DopamineOscilloscopeProps {
   width: number;
   height: number;
   modeSwitchFrame: number;
+  flatlineCalloutStart?: number;
+  preSwipeCalloutRange?: [number, number];
 }
 
 /**
@@ -86,6 +88,8 @@ export const DopamineOscilloscope: React.FC<DopamineOscilloscopeProps> = ({
   width,
   height,
   modeSwitchFrame,
+  flatlineCalloutStart = 765,
+  preSwipeCalloutRange = [1260, 1380],
 }) => {
   const frame = useCurrentFrame();
 
@@ -147,19 +151,20 @@ export const DopamineOscilloscope: React.FC<DopamineOscilloscopeProps> = ({
     ? Math.round(90 + currentLevel * 250)
     : Math.round(currentLevel * 100);
 
-  // Callout badges synchronized to narration
+  // Callout badges synchronized to narration / music beats
   const flatlineCalloutOpacity =
     !isVariable
-      ? interpolate(frame, [765, 782], [0, 1], {
+      ? interpolate(frame, [flatlineCalloutStart, flatlineCalloutStart + 16], [0, 1], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
           easing: Easing.out(Easing.cubic),
         })
       : 0;
 
+  const [preStart, preEnd] = preSwipeCalloutRange;
   const preSwipeCalloutOpacity =
     isVariable
-      ? interpolate(frame, [1260, 1274, 1365, 1380], [0, 1, 1, 0], {
+      ? interpolate(frame, [preStart, preStart + 14, preEnd - 15, preEnd], [0, 1, 1, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
         })

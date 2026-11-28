@@ -17,6 +17,7 @@ interface PhoneFeedWireframeProps {
   events: SyncEvent[];
   cards: FeedCardItem[];
   height: number;
+  climaxCalloutRange?: [number, number];
 }
 
 export const PhoneFeedWireframe: React.FC<PhoneFeedWireframeProps> = ({
@@ -24,6 +25,7 @@ export const PhoneFeedWireframe: React.FC<PhoneFeedWireframeProps> = ({
   events,
   cards,
   height,
+  climaxCalloutRange = [1262, 1335],
 }) => {
   const frame = useCurrentFrame();
   const phoneW = 376;
@@ -77,9 +79,10 @@ export const PhoneFeedWireframe: React.FC<PhoneFeedWireframeProps> = ({
   }
 
   // Highlight badge during climax beat ("手指上滑前的那一秒")
+  const [cStart, cEnd] = climaxCalloutRange;
   const climaxFingerCallout = interpolate(
     frame,
-    [1262, 1274, 1320, 1335],
+    [cStart, cStart + 12, cEnd - 14, cEnd],
     [0, 1, 1, 0],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
   );
