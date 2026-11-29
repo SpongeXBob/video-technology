@@ -13,44 +13,49 @@ export const TechBackground: React.FC<TechBackgroundProps> = ({ mode }) => {
   const driftY = (frame * 0.35) % 120;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: COLORS.bg, overflow: "hidden" }}>
-      {/* Ambient radial glow */}
+    <AbsoluteFill
+      style={{
+        background: "linear-gradient(180deg, #172B40 0%, #112134 52%, #0D1A2B 100%)",
+        overflow: "hidden",
+      }}
+    >
+      {/* Ambient radial glow (brighter, cleaner cyber-slate atmosphere) */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            mode === "variable"
-              ? `radial-gradient(circle at 50% 34%, rgba(255, 184, 0, 0.12) 0%, rgba(0, 245, 160, 0.06) 38%, rgba(5, 8, 15, 0) 72%)`
+            mode === "variable" || mode === "outro"
+              ? `radial-gradient(ellipse at 50% 34%, rgba(255, 198, 56, 0.20) 0%, rgba(0, 245, 160, 0.11) 40%, rgba(13, 26, 43, 0) 74%)`
               : mode === "fixed"
-                ? `radial-gradient(circle at 50% 34%, rgba(56, 189, 248, 0.10) 0%, rgba(5, 8, 15, 0) 68%)`
-                : `radial-gradient(circle at 50% 40%, rgba(0, 245, 160, 0.09) 0%, rgba(5, 8, 15, 0) 68%)`,
+                ? `radial-gradient(ellipse at 50% 34%, rgba(56, 189, 248, 0.20) 0%, rgba(13, 26, 43, 0) 72%)`
+                : `radial-gradient(ellipse at 50% 36%, rgba(0, 245, 160, 0.16) 0%, rgba(56, 189, 248, 0.10) 44%, rgba(13, 26, 43, 0) 74%)`,
         }}
       />
 
-      {/* Clean CSS Oscilloscope technical grid (no nested SVG pattern compositing bugs) */}
+      {/* Clean CSS Oscilloscope technical grid */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           backgroundImage: `
-            linear-gradient(to right, ${COLORS.gridMinor} 1px, transparent 1px),
-            linear-gradient(to bottom, ${COLORS.gridMinor} 1px, transparent 1px),
-            linear-gradient(to right, ${COLORS.gridMajor} 1px, transparent 1px),
-            linear-gradient(to bottom, ${COLORS.gridMajor} 1px, transparent 1px)
+            linear-gradient(to right, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(125, 211, 252, 0.055) 1px, transparent 1px),
+            linear-gradient(to right, rgba(125, 211, 252, 0.115) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(125, 211, 252, 0.115) 1px, transparent 1px)
           `,
           backgroundSize: "30px 30px, 30px 30px, 120px 120px, 120px 120px",
           backgroundPosition: `0px ${driftY}px`,
         }}
       />
 
-      {/* Subtle vignette */}
+      {/* Gentle framing vignette (keeps overall canvas open & bright) */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           background:
-            "radial-gradient(ellipse at center, transparent 58%, rgba(2, 4, 8, 0.72) 100%)",
+            "radial-gradient(ellipse at center, transparent 64%, rgba(8, 16, 28, 0.36) 100%)",
           pointerEvents: "none",
         }}
       />

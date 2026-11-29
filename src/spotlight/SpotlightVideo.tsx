@@ -174,10 +174,10 @@ export const SpotlightVideo: React.FC<SpotlightVideoProps> = ({
       <Sequence from={512} durationInFrames={36}>
         <Audio src={staticFile("sfx_cinema/cinema_impact.wav")} volume={0.52} />
       </Sequence>
-      <Sequence from={663} durationInFrames={36}>
+      <Sequence from={592} durationInFrames={36}>
         <Audio src={staticFile("sfx_cinema/cinema_impact.wav")} volume={0.48} />
       </Sequence>
-      <Sequence from={785} durationInFrames={40}>
+      <Sequence from={719} durationInFrames={40}>
         <Audio src={staticFile("spotlight/sfx/warm_chime.wav")} volume={0.54} />
       </Sequence>
       <Sequence from={814} durationInFrames={35}>

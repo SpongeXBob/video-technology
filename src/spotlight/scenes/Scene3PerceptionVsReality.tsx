@@ -4,41 +4,41 @@ import { SAFE_AREA, SPOTLIGHT_COLORS, SPOTLIGHT_FONTS } from "../theme";
 
 /**
  * Act 3: Visual Shock Comparison — Perceived 50% vs Actual 23% (f=512..847, 11.2s)
- * Single-focus staggered reveal:
- * - f=512..662 (5.0s): ONLY Top Panel ("你的大脑以为 50%") is visible — viewer reads calmly with zero distraction!
- * - f=663..847 (6.1s): Bottom Panel ("现实中的真相 23%") illuminates + at f=785 golden badge "大脑把关注度放大了 2 倍！"
- * 100% pure Chinese, zero English, zero competing bottom essay card!
+ * Tight, smooth staggered reveal (zero dead empty-screen wait, continuous float bar widths!):
+ * - f=512..568: Top Panel ("你的大脑以为 50%") enters & fills smoothly
+ * - f=592 (19.72s beat): Only ~0.8s breath later, Bottom Panel ("现实中的真相 23%") glides in smoothly!
+ * - f=719 (23.97s beat): Golden callout "大脑把关注度凭空放大了 2 倍！" punches in
  */
 export const Scene3PerceptionVsReality: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const topEnter = interpolate(frame, [512, 528], [0, 1], {
+  const topEnter = interpolate(frame, [512, 526], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const topPct = Math.round(
-    interpolate(frame, [522, 592], [0, 50], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
-    })
-  );
+  // Continuous floating-point bar width (zero integer-rounding micro-stutter!)
+  const topBarPct = interpolate(frame, [520, 568], [0, 50], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.22, 1, 0.36, 1),
+  });
+  const topPctDisplay = Math.round(topBarPct);
 
-  const bottomEnter = interpolate(frame, [662, 680], [0, 1], {
+  // Enters right on musical beat f=592 (just 0.8s after top panel finishes — no empty wait!)
+  const bottomEnter = interpolate(frame, [592, 608], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const bottomPct = Math.round(
-    interpolate(frame, [674, 735], [0, 23], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
-    })
-  );
+  const bottomBarPct = interpolate(frame, [602, 646], [0, 23], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.22, 1, 0.36, 1),
+  });
+  const bottomPctDisplay = Math.round(bottomBarPct);
 
-  const gapStamp = interpolate(frame, [784, 800], [0, 1], {
+  const gapStamp = interpolate(frame, [717, 733], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.back(1.5)),
@@ -224,7 +224,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
                 textShadow: `0 0 28px ${SPOTLIGHT_COLORS.coral}88`,
               }}
             >
-              {topPct}%
+              {topPctDisplay}%
             </div>
           </div>
 
@@ -239,7 +239,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
           >
             <div
               style={{
-                width: `${topPct}%`,
+                width: `${topBarPct.toFixed(3)}%`,
                 height: "100%",
                 borderRadius: 99,
                 background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.coral} 0%, ${SPOTLIGHT_COLORS.coralBright} 100%)`,
@@ -248,7 +248,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             />
           </div>
 
-          {renderPersonRow(5, SPOTLIGHT_COLORS.coralBright, 524, false)}
+          {renderPersonRow(5, SPOTLIGHT_COLORS.coralBright, 522, false)}
         </div>
 
         {/* Center Contrast Divider -> Golden Takeaway Stamp */}
@@ -261,7 +261,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             opacity: bottomEnter,
           }}
         >
-          {frame < 782 ? (
+          {frame < 715 ? (
             <div
               style={{
                 padding: "10px 32px",
@@ -357,7 +357,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
                 textShadow: `0 0 28px ${SPOTLIGHT_COLORS.mint}77`,
               }}
             >
-              {bottomPct}%
+              {bottomPctDisplay}%
             </div>
           </div>
 
@@ -372,7 +372,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
           >
             <div
               style={{
-                width: `${bottomPct}%`,
+                width: `${bottomBarPct.toFixed(3)}%`,
                 height: "100%",
                 borderRadius: 99,
                 background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.sky} 0%, ${SPOTLIGHT_COLORS.mintBright} 100%)`,
@@ -381,7 +381,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             />
           </div>
 
-          {renderPersonRow(2, SPOTLIGHT_COLORS.skyBright, 678, true)}
+          {renderPersonRow(2, SPOTLIGHT_COLORS.skyBright, 604, true)}
         </div>
       </div>
     </AbsoluteFill>

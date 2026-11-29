@@ -123,8 +123,8 @@ addCinemaSfx("cinema_riser.wav", 478, 0.52);
 
 // Act 3 SFX
 addCinemaSfx("cinema_impact.wav", 512, 0.52);
-addCinemaSfx("cinema_impact.wav", 663, 0.48);
-addSpotlightSfx("warm_chime.wav", 785, 0.54);
+addCinemaSfx("cinema_impact.wav", 592, 0.48);
+addSpotlightSfx("warm_chime.wav", 719, 0.54);
 addCinemaSfx("cinema_riser.wav", 814, 0.54);
 
 // Act 4 SFX: God-view Zoom-Out + Personal Spotlights Turning On

@@ -9,10 +9,6 @@ import {
 } from "remotion";
 import bgmData from "./data/bgm_beats.json";
 import { DouyinSafeArea } from "./components/DouyinSafeArea";
-import {
-  EditorialBeat,
-  EditorialCaptionCard,
-} from "./components/EditorialCaptionCard";
 import { MusicReactiveHeader } from "./components/MusicReactiveHeader";
 import { TechBackground } from "./components/TechBackground";
 import { BgmScene1Hook } from "./scenes/BgmScene1Hook";
@@ -32,110 +28,6 @@ export interface DopamineBgmVideoProps {
 }
 
 const TOTAL_FRAMES = bgmData.totalFrames; // 1560 frames (52.00s @ 30fps)
-
-// Ultra-compact, high-impact editorial cards crafted specifically for pure-BGM viewing (no voiceover)
-const EDITORIAL_BEATS: EditorialBeat[] = [
-  {
-    id: "e01",
-    startFrame: 80,
-    endFrame: 175,
-    eyebrow: "01 · 认知反转",
-    headline: "刷不停，根本不是意志力差",
-    highlight: "意志力差",
-    subline: "这不是自律问题，而是多巴胺机制被劫持",
-    accent: "green",
-  },
-  {
-    id: "e02",
-    startFrame: 176,
-    endFrame: 298,
-    eyebrow: "01 · 核心隐喻",
-    headline: "你的大脑，被装进了「老虎机」",
-    highlight: "「老虎机」",
-    subline: "每一次上滑，都在拉动一次未知奖池",
-    accent: "gold",
-  },
-  {
-    id: "e03",
-    startFrame: 300,
-    endFrame: 403,
-    eyebrow: "02 · 斯金纳箱实验",
-    headline: "两只鸽子 · 两种奖励规则",
-    highlight: "两种奖励规则",
-    subline: "啄下同一个按钮，为什么命运完全不同？",
-    accent: "green",
-  },
-  {
-    id: "e04",
-    startFrame: 404,
-    endFrame: 510,
-    eyebrow: "02 · 关键对照",
-    headline: "A 组每次给糖 · B 组随机大奖",
-    highlight: "随机大奖",
-    subline: "接下来，看大脑示波器的剧烈反差 →",
-    accent: "gold",
-  },
-  {
-    id: "e05",
-    startFrame: 512,
-    endFrame: 662,
-    eyebrow: "03 · 固定奖赏（每次给糖）",
-    headline: "100% 可预测 → 新鲜感秒退",
-    highlight: "100% 可预测",
-    subline: "每次结果都一样，大脑很快就感到无聊",
-    accent: "teal",
-  },
-  {
-    id: "e06",
-    startFrame: 663,
-    endFrame: 845,
-    eyebrow: "03 · 示波器真相",
-    headline: "每次都给糖，波峰会迅速变平",
-    highlight: "迅速变平",
-    subline: "确定性奖励，无法维持持续的多巴胺分泌",
-    accent: "teal",
-  },
-  {
-    id: "e07",
-    startFrame: 847,
-    endFrame: 957,
-    eyebrow: "04 · 变比率强化",
-    headline: "随机掉大奖，才是成瘾开关",
-    highlight: "随机掉大奖",
-    subline: "不确定性，让神经系统瞬间进入高能状态",
-    accent: "gold",
-  },
-  {
-    id: "e08",
-    startFrame: 958,
-    endFrame: 1149,
-    eyebrow: "04 · 深夜信息流",
-    headline: "80% 灰色日常 + 随机金色爆款",
-    highlight: "金色爆款",
-    subline: "划过几条平淡视频，突然撞上一次高刺激奖励",
-    accent: "gold",
-  },
-  {
-    id: "e09",
-    startFrame: 1150,
-    endFrame: 1347,
-    eyebrow: "04 · 反常识真相",
-    headline: "手指「上滑前 1 秒」波峰就已飙升",
-    highlight: "「上滑前 1 秒」",
-    subline: "多巴胺不是看到大奖才分泌，而是为期待而狂飙！",
-    accent: "gold",
-  },
-  {
-    id: "e10",
-    startFrame: 1349,
-    endFrame: 1558,
-    eyebrow: "05 · 终极洞察",
-    headline: "困住你的，是下一次滑动的未知",
-    highlight: "下一次滑动的未知",
-    subline: "认清「赌徒错觉」，才能把手指从屏幕里救回来",
-    accent: "gold",
-  },
-];
 
 export const DopamineBgmVideo: React.FC<DopamineBgmVideoProps> = ({
   showSafeZone = false,
@@ -214,9 +106,6 @@ export const DopamineBgmVideo: React.FC<DopamineBgmVideoProps> = ({
           <BgmScene5Outro />
         </AbsoluteFill>
       )}
-
-      {/* Compact High-Impact Editorial Typography Cards */}
-      <EditorialCaptionCard beats={EDITORIAL_BEATS} />
 
       <DouyinSafeArea visible={showSafeZone} />
 

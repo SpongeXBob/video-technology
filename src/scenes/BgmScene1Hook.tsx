@@ -127,13 +127,15 @@ export const BgmScene1Hook: React.FC = () => {
         {locked && (
           <span
             style={{
-              fontSize: 18,
-              fontFamily: FONTS.mono,
+              fontSize: 20,
+              fontFamily: FONTS.sans,
+              fontWeight: 800,
               color: COLORS.gold,
-              marginTop: 4,
+              marginTop: 6,
+              letterSpacing: 2,
             }}
           >
-            JACKPOT
+            中大奖
           </span>
         )}
       </div>
@@ -221,15 +223,15 @@ export const BgmScene1Hook: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 16,
+          top: SAFE_AREA.top + 20,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 230,
+          height: SAFE_AREA.height - 40,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 38,
+          gap: 48,
         }}
       >
         {/* Top Question Pill — morphed in smoothly from the giant opening hero */}
@@ -381,16 +383,16 @@ export const BgmScene1Hook: React.FC = () => {
                 borderRadius: 999,
                 backgroundColor: jackpotHit > 0.2 ? COLORS.gold : "#1E293B",
                 color: jackpotHit > 0.2 ? "#05080F" : COLORS.slateLight,
-                fontFamily: FONTS.mono,
-                fontSize: 19,
+                fontFamily: FONTS.sans,
+                fontSize: 21,
                 fontWeight: 900,
-                letterSpacing: 2,
+                letterSpacing: 4,
                 whiteSpace: "nowrap",
                 boxShadow:
                   jackpotHit > 0.2 ? "0 0 24px rgba(255, 184, 0, 0.85)" : "none",
               }}
             >
-              DOPAMINE SLOT MACHINE
+              多巴胺老虎机
             </div>
           </div>
         </div>

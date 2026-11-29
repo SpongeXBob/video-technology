@@ -173,11 +173,11 @@ export const BgmScene2Skinner: React.FC = () => {
             x="40"
             y="52"
             fill={COLORS.slateLight}
-            fontSize="22"
+            fontSize="24"
             fontFamily={FONTS.sans}
             fontWeight="700"
           >
-            按钮 TRIGGER
+            按钮
           </text>
         </g>
 
@@ -248,14 +248,14 @@ export const BgmScene2Skinner: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 10,
+          top: SAFE_AREA.top + 20,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 220,
+          height: SAFE_AREA.height - 40,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: 24,
+          gap: 32,
         }}
       >
         <div
@@ -266,19 +266,23 @@ export const BgmScene2Skinner: React.FC = () => {
             flexDirection: "column",
             alignItems: "center",
             textAlign: "center",
-            gap: 8,
+            gap: 10,
           }}
         >
           <div
             style={{
-              fontFamily: FONTS.mono,
+              padding: "8px 24px",
+              borderRadius: 999,
+              backgroundColor: "rgba(0, 245, 160, 0.14)",
+              border: "1.5px solid rgba(0, 245, 160, 0.45)",
+              fontFamily: FONTS.sans,
               fontSize: 22,
               color: COLORS.neonGreen,
-              letterSpacing: 2,
-              fontWeight: 700,
+              letterSpacing: 3,
+              fontWeight: 800,
             }}
           >
-            CLASSIC EXPERIMENT · 1938
+            心理学经典实验
           </div>
           <div
             style={{
@@ -286,20 +290,10 @@ export const BgmScene2Skinner: React.FC = () => {
               fontSize: 64,
               fontWeight: 900,
               color: COLORS.white,
-              letterSpacing: 2,
+              letterSpacing: 3,
             }}
           >
             斯金纳箱实验
-            <span
-              style={{
-                fontSize: 30,
-                color: COLORS.slate,
-                fontWeight: 600,
-                marginLeft: 16,
-              }}
-            >
-              Skinner Box
-            </span>
           </div>
         </div>
 
@@ -309,11 +303,26 @@ export const BgmScene2Skinner: React.FC = () => {
             translate: `0px ${interpolate(boxesEnter, [0, 1], [36, 0])}px`,
             display: "flex",
             flexDirection: "column",
-            gap: 24,
+            gap: 26,
           }}
         >
-          {renderChamber("A 组 · 固定奖赏", "每次啄都给糖", COLORS.tealFixed, false)}
-          {renderChamber("B 组 · 变比率强化", "随机掉落大奖", COLORS.gold, true)}
+          {renderChamber("第一组 · 固定奖赏", "每次啄都给糖", COLORS.tealFixed, false)}
+          {renderChamber("第二组 · 随机大奖", "随机掉落大奖", COLORS.gold, true)}
+        </div>
+
+        <div
+          style={{
+            opacity: boxesEnter,
+            textAlign: "center",
+            fontFamily: FONTS.sans,
+            fontSize: 34,
+            fontWeight: 900,
+            color: COLORS.white,
+            letterSpacing: 1.5,
+          }}
+        >
+          同样啄按钮，为什么
+          <span style={{ color: COLORS.goldBright }}>第二组</span>会彻底上瘾？
         </div>
       </div>
     </AbsoluteFill>

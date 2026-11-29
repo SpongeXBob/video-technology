@@ -448,7 +448,7 @@ export const PhoneFeedWireframe: React.FC<PhoneFeedWireframeProps> = ({
             boxShadow: "0 0 24px rgba(255, 184, 0, 0.3)",
           }}
         >
-          手指上滑前 1s
+          手指上滑前 1 秒
           <div style={{ fontSize: 18, color: COLORS.white, fontWeight: 500, marginTop: 4 }}>
             期待感拉满 →
           </div>

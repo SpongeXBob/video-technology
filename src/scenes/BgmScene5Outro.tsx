@@ -50,15 +50,15 @@ export const BgmScene5Outro: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 16,
+          top: SAFE_AREA.top + 20,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 230,
+          height: SAFE_AREA.height - 40,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 38,
+          gap: 44,
         }}
       >
         {/* Floating Golden Question Card */}
@@ -66,8 +66,8 @@ export const BgmScene5Outro: React.FC = () => {
           style={{
             opacity: cardEnter,
             translate: `0px ${floatY + interpolate(cardEnter, [0, 1], [40, 0])}px`,
-            width: 310,
-            height: 396,
+            width: 320,
+            height: 408,
             borderRadius: 34,
             background: "linear-gradient(155deg, #271A04 0%, #3E2806 50%, #110D06 100%)",
             border: `3px solid ${COLORS.gold}`,
@@ -82,14 +82,14 @@ export const BgmScene5Outro: React.FC = () => {
         >
           <div
             style={{
-              fontFamily: FONTS.mono,
-              fontSize: 20,
+              fontFamily: FONTS.sans,
+              fontSize: 22,
               color: COLORS.gold,
-              letterSpacing: 3,
-              fontWeight: 700,
+              letterSpacing: 4,
+              fontWeight: 800,
             }}
           >
-            NEXT SWIPE
+            下一条视频
           </div>
           <div
             style={{
@@ -180,13 +180,13 @@ export const BgmScene5Outro: React.FC = () => {
           style={{
             opacity: ctaOpacity,
             fontFamily: FONTS.sans,
-            fontSize: 25,
+            fontSize: 28,
             color: COLORS.neonGreen,
-            fontWeight: 700,
+            fontWeight: 800,
             letterSpacing: 1.5,
           }}
         >
-          点赞收藏 · 睡前记得关掉这台大脑老虎机
+          认清赌徒错觉 · 把手指从屏幕里救回来
         </div>
       </div>
     </AbsoluteFill>

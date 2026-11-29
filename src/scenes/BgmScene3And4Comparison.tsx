@@ -44,27 +44,27 @@ export const BGM_ALL_SYNC_EVENTS: SyncEvent[] = [
 ];
 
 const FIXED_CARDS: FeedCardItem[] = [
-  { id: "bfx-0", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "每次点击必得相同结果" },
-  { id: "bfx-1", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "完全可预测 · 毫无惊喜" },
-  { id: "bfx-2", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "大脑开始习惯" },
-  { id: "bfx-3", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "多巴胺快速衰减" },
-  { id: "bfx-4", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "新鲜感耗尽 · 无聊" },
-  { id: "bfx-5", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "波峰已彻底变平" },
-  { id: "bfx-6", kind: "fixed", tag: "FIXED 1:1", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "失去继续滑动动力" },
+  { id: "bfx-0", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "每次点击必得相同结果" },
+  { id: "bfx-1", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "完全可预测 · 毫无惊喜" },
+  { id: "bfx-2", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "大脑开始习惯" },
+  { id: "bfx-3", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "多巴胺快速衰减" },
+  { id: "bfx-4", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "新鲜感耗尽 · 无聊" },
+  { id: "bfx-5", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "波峰已彻底变平" },
+  { id: "bfx-6", kind: "fixed", tag: "固定奖赏", title: "常规奖励 · 糖果 +1", likes: "100%", sublabel: "失去继续滑动动力" },
 ];
 
 const VARIABLE_CARDS: FeedCardItem[] = [
   { id: "bvr-0", kind: "gray", tag: "普通内容", title: "日常随手拍", likes: "142", sublabel: "划走看看下一条..." },
-  { id: "bvr-1", kind: "gold", tag: "★ 随机大奖", title: "高能名场面命中！", likes: "88.6w", sublabel: "变比率强化 · 多巴胺暴击" },
-  { id: "bvr-2", kind: "gray", tag: "普通内容", title: "路人街拍 Vlog", likes: "319", sublabel: "平平无奇，继续上滑" },
+  { id: "bvr-1", kind: "gold", tag: "★ 随机大奖", title: "高能名场面命中！", likes: "88.6万", sublabel: "变比率强化 · 多巴胺暴击" },
+  { id: "bvr-2", kind: "gray", tag: "普通内容", title: "路人街拍日常", likes: "319", sublabel: "平平无奇，继续上滑" },
   { id: "bvr-3", kind: "gray", tag: "普通内容", title: "无聊信息流广告", likes: "86", sublabel: "秒划！下一条呢？" },
   { id: "bvr-4", kind: "gray", tag: "普通内容", title: "常规生活碎片", likes: "405", sublabel: "还没刷到好看的..." },
-  { id: "bvr-5", kind: "gold", tag: "★ 金色爆款", title: "神级反转爆款！", likes: "126.4w", sublabel: "突然撞上高刺激大奖" },
+  { id: "bvr-5", kind: "gold", tag: "★ 金色爆款", title: "神级反转爆款！", likes: "126.4万", sublabel: "突然撞上高刺激大奖" },
   { id: "bvr-6", kind: "gray", tag: "普通内容", title: "普通穿搭分享", likes: "512", sublabel: "刚刚那条真爽，再刷一条" },
   { id: "bvr-7", kind: "gray", tag: "普通内容", title: "普通美食打卡", likes: "274", sublabel: "手指已经不受控上滑" },
-  { id: "bvr-8", kind: "gray", tag: "普通内容", title: "普通风景延时", likes: "198", sublabel: "上滑前 1s 多巴胺已飙升" },
+  { id: "bvr-8", kind: "gray", tag: "普通内容", title: "普通风景延时", likes: "198", sublabel: "上滑前 1 秒多巴胺已飙升" },
   { id: "bvr-9", kind: "gray", tag: "普通内容", title: "普通日常片段", likes: "221", sublabel: "下一条会不会又是爆款？" },
-  { id: "bvr-10", kind: "gold", tag: "★ 爆款神作", title: "全网封神名场面", likes: "240.8w", sublabel: "无限循环 · 彻底停不下来" },
+  { id: "bvr-10", kind: "gold", tag: "★ 爆款神作", title: "全网封神名场面", likes: "240.8万", sublabel: "无限循环 · 彻底停不下来" },
 ];
 
 export const BgmScene3And4Comparison: React.FC = () => {
@@ -102,11 +102,11 @@ export const BgmScene3And4Comparison: React.FC = () => {
         translate: `0px ${interpolate(enterProgress, [0, 1], [28, 0])}px`,
       }}
     >
-      {/* Top Half: Live Synchronized Dopamine Oscilloscope (strictly below 210px Dynamic Island!) */}
+      {/* Top Half: Live Synchronized Dopamine Oscilloscope */}
       <div
         style={{
           position: "absolute",
-          top: 216,
+          top: 256,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
         }}
@@ -115,10 +115,10 @@ export const BgmScene3And4Comparison: React.FC = () => {
           mode={mode}
           events={BGM_ALL_SYNC_EVENTS}
           width={SAFE_AREA.width}
-          height={388}
+          height={400}
           modeSwitchFrame={BGM_MODE_SWITCH}
           flatlineCalloutStart={718}
-          preSwipeCalloutRange={[1200, 1344]}
+          preSwipeCalloutRange={[9999, 9999]}
         />
       </div>
 
@@ -126,17 +126,17 @@ export const BgmScene3And4Comparison: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 612,
+          top: 668,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: 36,
+          height: 38,
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 10px",
           boxSizing: "border-box",
-          fontFamily: FONTS.mono,
-          fontSize: 19,
+          fontFamily: FONTS.sans,
+          fontSize: 21,
         }}
       >
         <div
@@ -145,7 +145,7 @@ export const BgmScene3And4Comparison: React.FC = () => {
             alignItems: "center",
             gap: 10,
             color: isVariable ? COLORS.goldBright : COLORS.tealFixed,
-            fontWeight: 700,
+            fontWeight: 800,
           }}
         >
           <span>↕ 实时神经同步</span>
@@ -155,20 +155,20 @@ export const BgmScene3And4Comparison: React.FC = () => {
           <div
             style={{
               opacity: conceptBadgeOpacity,
-              padding: "4px 14px",
+              padding: "5px 16px",
               borderRadius: 999,
               backgroundColor: "rgba(255, 184, 0, 0.16)",
               border: `1px solid ${COLORS.gold}`,
               color: COLORS.goldBright,
               fontFamily: FONTS.sans,
-              fontSize: 19,
+              fontSize: 20,
               fontWeight: 800,
             }}
           >
-            核心机制：变比率强化 (Variable Ratio)
+            核心机制：变比率强化
           </div>
         ) : (
-          <div style={{ color: COLORS.slate }}>
+          <div style={{ color: COLORS.slateLight, fontWeight: 600 }}>
             固定奖赏 · 100% 可预测刺激
           </div>
         )}
@@ -178,7 +178,7 @@ export const BgmScene3And4Comparison: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: 656,
+          top: 718,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
           height: 700,
@@ -230,8 +230,8 @@ export const BgmScene3And4Comparison: React.FC = () => {
                   固定奖赏
                 </span>
               </div>
-              <div style={{ fontSize: 17, color: COLORS.slateLight, marginTop: 4 }}>
-                每次必得 · 100%确定
+              <div style={{ fontSize: 16, color: COLORS.slateLight, marginTop: 4, whiteSpace: "nowrap" }}>
+                每次必得 · 完全确定
               </div>
             </div>
           ) : (
@@ -296,12 +296,71 @@ export const BgmScene3And4Comparison: React.FC = () => {
         </div>
       </div>
 
+      {/* Single Calm Glanceable Takeaway Line (stays steady per phase, zero eye-ping-pong!) */}
+      <div
+        style={{
+          position: "absolute",
+          top: 1456,
+          left: SAFE_AREA.left,
+          width: SAFE_AREA.width,
+          display: "flex",
+          justifyContent: "center",
+          pointerEvents: "none",
+        }}
+      >
+        <div
+          style={{
+            padding: "14px 34px",
+            borderRadius: 20,
+            backgroundColor:
+              frame >= 1200
+                ? "rgba(255, 184, 0, 0.20)"
+                : isVariable
+                  ? "rgba(18, 34, 54, 0.88)"
+                  : "rgba(18, 34, 54, 0.88)",
+            border: `1.5px solid ${
+              frame >= 1200
+                ? COLORS.goldBright
+                : isVariable
+                  ? "rgba(255, 184, 0, 0.55)"
+                  : "rgba(56, 189, 248, 0.50)"
+            }`,
+            fontFamily: FONTS.sans,
+            fontSize: 34,
+            fontWeight: 900,
+            color:
+              frame >= 1200
+                ? COLORS.goldBright
+                : isVariable
+                  ? COLORS.white
+                  : COLORS.white,
+            letterSpacing: 1.2,
+            boxShadow:
+              frame >= 1200
+                ? "0 0 32px rgba(255, 184, 0, 0.34)"
+                : "0 10px 28px rgba(0, 0, 0, 0.35)",
+          }}
+        >
+          {!isVariable ? (
+            <>
+              每次都给糖 → <span style={{ color: COLORS.tealFixed }}>新鲜感迅速归零</span>
+            </>
+          ) : frame < 1200 ? (
+            <>
+              随机掉大奖 → <span style={{ color: COLORS.goldBright }}>多巴胺持续高能</span>
+            </>
+          ) : (
+            <>⚡ 手指上滑前 1 秒，多巴胺就已飙升！</>
+          )}
+        </div>
+      </div>
+
       {/* Mode Switch Flash Banner on exact 28.22s drop */}
       {switchBannerOpacity > 0.01 && (
         <div
           style={{
             position: "absolute",
-            top: 584,
+            top: 636,
             left: SAFE_AREA.left,
             width: SAFE_AREA.width,
             display: "flex",

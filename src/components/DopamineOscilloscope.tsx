@@ -163,7 +163,7 @@ export const DopamineOscilloscope: React.FC<DopamineOscilloscopeProps> = ({
 
   const [preStart, preEnd] = preSwipeCalloutRange;
   const preSwipeCalloutOpacity =
-    isVariable
+    isVariable && preEnd - preStart >= 32
       ? interpolate(frame, [preStart, preStart + 14, preEnd - 15, preEnd], [0, 1, 1, 0], {
           extrapolateLeft: "clamp",
           extrapolateRight: "clamp",
@@ -177,7 +177,7 @@ export const DopamineOscilloscope: React.FC<DopamineOscilloscopeProps> = ({
         height,
         position: "relative",
         borderRadius: 24,
-        backgroundColor: "#060C16",
+        backgroundColor: "#0C1829",
         border: `2px solid ${
           nearGold
             ? "rgba(255, 184, 0, 0.75)"
@@ -227,14 +227,14 @@ export const DopamineOscilloscope: React.FC<DopamineOscilloscopeProps> = ({
 
         <div
           style={{
-            fontFamily: FONTS.mono,
+            fontFamily: FONTS.sans,
             fontSize: 24,
-            fontWeight: 700,
+            fontWeight: 800,
             color: traceColor,
             textShadow: `0 0 12px ${traceColor}88`,
           }}
         >
-          DA {dopaminePct}%
+          多巴胺 {dopaminePct}%
         </div>
       </div>
 
