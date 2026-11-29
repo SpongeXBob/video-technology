@@ -4,11 +4,34 @@ import bgmData from "./data/bgm_beats.json";
 import voiceoverData from "./data/voiceover.json";
 import { DopamineBgmVideo } from "./DopamineBgmVideo";
 import { DopamineVideo } from "./DopamineVideo";
+import { SpotlightVideo } from "./spotlight/SpotlightVideo";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./theme";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SpotlightEffect"
+        component={SpotlightVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: false,
+        }}
+      />
+      <Composition
+        id="SpotlightEffect-SafeZoneCheck"
+        component={SpotlightVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: true,
+        }}
+      />
       <Composition
         id="DopamineBgmEdition"
         component={DopamineBgmVideo}

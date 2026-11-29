@@ -5,8 +5,10 @@ import { COLORS, FONTS, SAFE_AREA } from "../theme";
 /**
  * BGM Edition — Act 1 Hook (frames 0..300, 0.00s..10.00s)
  * Beat-locked to 《若如初见（开智小曲）》 opening melody:
- * - f=2   (0.05s): Opening question pill snaps in
- * - f=81  (2.71s): "不是 意志力差" punches in
+ * - f=2   (0.05s): Giant centered hero line 1 "明明很困，" punches in
+ * - f=26  (0.85s): Giant centered hero line 2 "手指为什么停不下来？" punches in
+ * - f=64..82:      Giant hero title smoothly shrinks & glides upward into top neon-green pill!
+ * - f=81  (2.71s): "根本不是 意志力差" slams into the newly cleared center stage
  * - f=129 (4.31s): Coral blade slashes across "意志力差"
  * - f=177 (5.90s): 3-reel Brain Slot Machine rises in
  * - f=201 (6.70s): Reel 1 locks ⚡
@@ -16,13 +18,41 @@ import { COLORS, FONTS, SAFE_AREA } from "../theme";
 export const BgmScene1Hook: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const headerEnter = interpolate(frame, [2, 16], [0, 1], {
+  // Phase 1: Giant Hero Title entrance on the two opening BGM hits (f=2 & f=26)
+  const heroLine1Enter = interpolate(frame, [1, 14], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
+  const heroLine2Enter = interpolate(frame, [24, 38], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.out(Easing.back(1.35)),
+  });
 
-  const mythEnter = interpolate(frame, [78, 92], [0, 1], {
+  // Phase 2: Smooth shrink + upward glide morph (f=64..82) from center hero -> top pill
+  const morphProgress = interpolate(frame, [64, 82], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.22, 1, 0.36, 1),
+  });
+
+  const heroOpacity = interpolate(frame, [69, 75], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const heroScale = interpolate(morphProgress, [0, 1], [1, 0.48]);
+  const heroGlideY = interpolate(morphProgress, [0, 1], [0, -340]);
+
+  const pillOpacity = interpolate(frame, [74, 81], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const pillScale = interpolate(morphProgress, [0, 1], [1.32, 1]);
+  const pillGlideY = interpolate(morphProgress, [0, 1], [90, 0]);
+
+  // Phase 3: "根本不是 意志力差" slams in on beat 2.71s (f=81)
+  const mythEnter = interpolate(frame, [79, 93], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.back(1.6)),
@@ -112,6 +142,82 @@ export const BgmScene1Hook: React.FC = () => {
 
   return (
     <AbsoluteFill>
+      {/* Opening Giant Hero Title (0..2.6s) -> shrinks & glides upward into Top Pill! */}
+      {heroOpacity > 0.01 && (
+        <div
+          style={{
+            position: "absolute",
+            top: SAFE_AREA.top,
+            left: SAFE_AREA.left,
+            width: SAFE_AREA.width,
+            height: SAFE_AREA.height - 160,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            gap: 24,
+            opacity: heroOpacity,
+            scale: `${heroScale}`,
+            translate: `0px ${heroGlideY}px`,
+            zIndex: 20,
+          }}
+        >
+          {/* Subtle decorative eyebrow above giant hero */}
+          <div
+            style={{
+              opacity: heroLine1Enter * 0.85,
+              padding: "8px 24px",
+              borderRadius: 999,
+              border: "1px solid rgba(0, 245, 160, 0.35)",
+              backgroundColor: "rgba(0, 245, 160, 0.08)",
+              fontFamily: FONTS.sans,
+              fontSize: 24,
+              fontWeight: 700,
+              color: COLORS.neonGreen,
+              letterSpacing: 4,
+            }}
+          >
+            深夜刷屏真相
+          </div>
+
+          <div
+            style={{
+              opacity: heroLine1Enter,
+              scale: `${interpolate(heroLine1Enter, [0, 1], [0.86, 1])}`,
+              translate: `0px ${interpolate(heroLine1Enter, [0, 1], [28, 0])}px`,
+              fontFamily: FONTS.sans,
+              fontSize: 82,
+              fontWeight: 900,
+              color: COLORS.white,
+              letterSpacing: 4,
+              lineHeight: 1.2,
+              textShadow: "0 8px 32px rgba(0, 0, 0, 0.7)",
+            }}
+          >
+            明明很困
+          </div>
+
+          <div
+            style={{
+              opacity: heroLine2Enter,
+              scale: `${interpolate(heroLine2Enter, [0, 1], [0.82, 1])}`,
+              translate: `0px ${interpolate(heroLine2Enter, [0, 1], [34, 0])}px`,
+              fontFamily: FONTS.sans,
+              fontSize: 68,
+              fontWeight: 900,
+              color: COLORS.neonGreen,
+              letterSpacing: 3,
+              lineHeight: 1.25,
+              textShadow: "0 0 36px rgba(0, 245, 160, 0.52)",
+            }}
+          >
+            手指为什么停不下来？
+          </div>
+        </div>
+      )}
+
+      {/* Main Act 1 Stage (settled top pill + "根本不是意志力差" + Brain Slot Machine) */}
       <div
         style={{
           position: "absolute",
@@ -126,11 +232,12 @@ export const BgmScene1Hook: React.FC = () => {
           gap: 38,
         }}
       >
-        {/* Top Question Pill */}
+        {/* Top Question Pill — morphed in smoothly from the giant opening hero */}
         <div
           style={{
-            opacity: headerEnter,
-            scale: `${interpolate(headerEnter, [0, 1], [0.9, 1])}`,
+            opacity: pillOpacity,
+            scale: `${pillScale}`,
+            translate: `0px ${pillGlideY}px`,
             padding: "14px 28px",
             borderRadius: 999,
             backgroundColor: "rgba(0, 245, 160, 0.12)",

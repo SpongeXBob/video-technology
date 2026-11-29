@@ -37,7 +37,7 @@ const TOTAL_FRAMES = bgmData.totalFrames; // 1560 frames (52.00s @ 30fps)
 const EDITORIAL_BEATS: EditorialBeat[] = [
   {
     id: "e01",
-    startFrame: 2,
+    startFrame: 80,
     endFrame: 175,
     eyebrow: "01 · 认知反转",
     headline: "刷不停，根本不是意志力差",
@@ -227,8 +227,14 @@ export const DopamineBgmVideo: React.FC<DopamineBgmVideoProps> = ({
       <Sequence from={1} durationInFrames={36}>
         <Audio src={staticFile("sfx_cinema/cinema_impact.wav")} volume={0.42} />
       </Sequence>
+      <Sequence from={25} durationInFrames={16}>
+        <Audio src={staticFile("sfx_cinema/cinema_pulse.wav")} volume={0.38} />
+      </Sequence>
+      <Sequence from={64} durationInFrames={18}>
+        <Audio src={staticFile("sfx_cinema/cinema_whoosh.wav")} volume={0.34} />
+      </Sequence>
       <Sequence from={80} durationInFrames={10}>
-        <Audio src={staticFile("sfx_cinema/cinema_tick.wav")} volume={0.45} />
+        <Audio src={staticFile("sfx_cinema/cinema_tick.wav")} volume={0.48} />
       </Sequence>
       <Sequence from={128} durationInFrames={16}>
         <Audio src={staticFile("sfx_cinema/cinema_slash.wav")} volume={0.55} />

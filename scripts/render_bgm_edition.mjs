@@ -95,7 +95,9 @@ const addSfx = (name, frame, volume) => {
 
 // Act 1: Hook
 addSfx("cinema_impact.wav", 1, 0.44);
-addSfx("cinema_tick.wav", 80, 0.46);
+addSfx("cinema_pulse.wav", 25, 0.38);
+addSfx("cinema_whoosh.wav", 64, 0.36);
+addSfx("cinema_tick.wav", 80, 0.48);
 addSfx("cinema_slash.wav", 128, 0.56);
 addSfx("cinema_impact.wav", 176, 0.52);
 addSfx("cinema_tick.wav", 201, 0.50);
