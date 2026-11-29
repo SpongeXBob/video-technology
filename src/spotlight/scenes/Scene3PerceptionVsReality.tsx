@@ -3,17 +3,15 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { SAFE_AREA, SPOTLIGHT_COLORS, SPOTLIGHT_FONTS } from "../theme";
 
 /**
- * Act 3: Visual Shock Comparison — Perceived 50% vs Actual 23% (f=512..847)
- * Beat-locked to 《若如初见》:
- * - f=512 (17.06s): BIG DROP! Top panel "你的大脑以为" slams in, 5/10 classmates glow coral, counter climbs to 50%
- * - f=663 (22.11s): Second wave! Bottom panel "现实中的真相" illuminates, 8/10 distracted with bubbles, counter stops at 23%
- * - f=791 (26.36s): "2.2× 自我放大滤镜" callout pill pops in between/below the bars
- * - f=814..847:     Riser carries momentum into Act 4 God-View Climax
+ * Act 3: Visual Shock Comparison — Perceived 50% vs Actual 23% (f=512..847, 11.2s)
+ * Single-focus staggered reveal:
+ * - f=512..662 (5.0s): ONLY Top Panel ("你的大脑以为 50%") is visible — viewer reads calmly with zero distraction!
+ * - f=663..847 (6.1s): Bottom Panel ("现实中的真相 23%") illuminates + at f=785 golden badge "大脑把关注度放大了 2 倍！"
+ * 100% pure Chinese, zero English, zero competing bottom essay card!
  */
 export const Scene3PerceptionVsReality: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Top Panel: Perceived 50%
   const topEnter = interpolate(frame, [512, 528], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -27,7 +25,6 @@ export const Scene3PerceptionVsReality: React.FC = () => {
     })
   );
 
-  // Bottom Panel: Reality 23%
   const bottomEnter = interpolate(frame, [662, 680], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -41,11 +38,10 @@ export const Scene3PerceptionVsReality: React.FC = () => {
     })
   );
 
-  // Multiplier Gap Stamp at f=791
-  const gapStamp = interpolate(frame, [788, 804], [0, 1], {
+  const gapStamp = interpolate(frame, [784, 800], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.6)),
+    easing: Easing.out(Easing.back(1.5)),
   });
 
   const distractions = [
@@ -55,7 +51,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
     "刷手机",
     "好困啊",
     "回微信",
-    "作业没写",
+    "赶作业",
     "发呆中",
     "看窗外",
     "想下课",
@@ -72,7 +68,7 @@ export const Scene3PerceptionVsReality: React.FC = () => {
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(5, 1fr)",
-          gap: 14,
+          gap: 16,
           width: "100%",
         }}
       >
@@ -92,14 +88,14 @@ export const Scene3PerceptionVsReality: React.FC = () => {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                gap: 4,
+                gap: 6,
                 opacity: 0.35 + 0.65 * lit,
               }}
             >
               <div
                 style={{
-                  width: 64,
-                  height: 64,
+                  width: 68,
+                  height: 68,
                   borderRadius: "50%",
                   backgroundColor: isNoticing
                     ? `${activeColor}33`
@@ -109,12 +105,11 @@ export const Scene3PerceptionVsReality: React.FC = () => {
                   }`,
                   boxShadow: isNoticing ? `0 0 18px ${activeColor}66` : "none",
                   display: "flex",
-                  flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
                 }}
               >
-                <svg width={38} height={38} viewBox="0 0 38 38">
+                <svg width={40} height={40} viewBox="0 0 38 38">
                   <circle
                     cx={19}
                     cy={13}
@@ -130,15 +125,15 @@ export const Scene3PerceptionVsReality: React.FC = () => {
               <div
                 style={{
                   fontFamily: SPOTLIGHT_FONTS.sans,
-                  fontSize: 16,
+                  fontSize: 18,
                   fontWeight: 700,
                   color: isNoticing
                     ? activeColor
                     : showDistractions
-                      ? SPOTLIGHT_COLORS.iceMuted
+                      ? SPOTLIGHT_COLORS.iceLight
                       : SPOTLIGHT_COLORS.slateDim,
-                  height: 22,
-                  lineHeight: "22px",
+                  height: 24,
+                  lineHeight: "24px",
                   whiteSpace: "nowrap",
                 }}
               >
@@ -160,24 +155,24 @@ export const Scene3PerceptionVsReality: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 16,
+          top: SAFE_AREA.top + 20,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 220,
+          height: SAFE_AREA.height - 40,
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          gap: 28,
+          gap: 30,
         }}
       >
-        {/* TOP PANEL: Perceived 50% (Warm Coral) */}
+        {/* TOP PANEL: Perceived 50% */}
         <div
           style={{
             opacity: topEnter,
             translate: `0px ${interpolate(topEnter, [0, 1], [-24, 0])}px`,
             width: "100%",
-            padding: "24px 28px 22px 28px",
-            borderRadius: 28,
+            padding: "28px 30px 26px 30px",
+            borderRadius: 30,
             background:
               "linear-gradient(180deg, rgba(64, 42, 74, 0.88) 0%, rgba(42, 46, 82, 0.90) 100%)",
             border: `2px solid ${SPOTLIGHT_COLORS.coral}88`,
@@ -185,10 +180,9 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
-            gap: 18,
+            gap: 20,
           }}
         >
-          {/* Header + Big Number */}
           <div
             style={{
               display: "flex",
@@ -196,34 +190,34 @@ export const Scene3PerceptionVsReality: React.FC = () => {
               justifyContent: "space-between",
             }}
           >
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div
                 style={{
-                  fontFamily: SPOTLIGHT_FONTS.mono,
-                  fontSize: 19,
+                  fontFamily: SPOTLIGHT_FONTS.sans,
+                  fontSize: 24,
                   fontWeight: 800,
                   color: SPOTLIGHT_COLORS.coralBright,
-                  letterSpacing: 2,
+                  letterSpacing: 1.5,
                 }}
               >
-                PERCEIVED · 你的大脑以为
+                你的大脑以为
               </div>
               <div
                 style={{
                   fontFamily: SPOTLIGHT_FONTS.sans,
-                  fontSize: 32,
+                  fontSize: 36,
                   fontWeight: 900,
                   color: SPOTLIGHT_COLORS.white,
                 }}
               >
-                “一半人都在盯着我笑！”
+                “一半人都在盯着我笑”
               </div>
             </div>
 
             <div
               style={{
                 fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 78,
+                fontSize: 84,
                 fontWeight: 900,
                 color: SPOTLIGHT_COLORS.coralBright,
                 lineHeight: 1,
@@ -234,11 +228,10 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div
             style={{
               width: "100%",
-              height: 16,
+              height: 18,
               borderRadius: 99,
               backgroundColor: "rgba(255, 255, 255, 0.12)",
               overflow: "hidden",
@@ -258,60 +251,61 @@ export const Scene3PerceptionVsReality: React.FC = () => {
           {renderPersonRow(5, SPOTLIGHT_COLORS.coralBright, 524, false)}
         </div>
 
-        {/* VS / Gap Multiplier Divider */}
+        {/* Center Contrast Divider -> Golden Takeaway Stamp */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            height: 54,
+            height: 64,
+            opacity: bottomEnter,
           }}
         >
-          {frame < 786 ? (
+          {frame < 782 ? (
             <div
               style={{
-                padding: "8px 26px",
+                padding: "10px 32px",
                 borderRadius: 999,
                 backgroundColor: SPOTLIGHT_COLORS.cardBgStrong,
                 border: `1.5px solid ${SPOTLIGHT_COLORS.cardBorder}`,
                 color: SPOTLIGHT_COLORS.goldBright,
-                fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 22,
+                fontFamily: SPOTLIGHT_FONTS.sans,
+                fontSize: 26,
                 fontWeight: 900,
                 letterSpacing: 3,
               }}
             >
-              VS · 认知与现实对照
+              真实数据对比
             </div>
           ) : (
             <div
               style={{
                 opacity: gapStamp,
-                scale: `${interpolate(gapStamp, [0, 1], [1.3, 1])}`,
-                padding: "10px 34px",
+                scale: `${interpolate(gapStamp, [0, 1], [1.28, 1])}`,
+                padding: "14px 40px",
                 borderRadius: 999,
                 background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.gold} 0%, ${SPOTLIGHT_COLORS.goldBright} 100%)`,
                 color: SPOTLIGHT_COLORS.inkDark,
                 fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 28,
+                fontSize: 32,
                 fontWeight: 900,
                 letterSpacing: 1.5,
-                boxShadow: "0 0 32px rgba(255, 209, 102, 0.55)",
+                boxShadow: "0 0 34px rgba(255, 209, 102, 0.55)",
               }}
             >
-              ⚡ 大脑把关注度放大了 2.2 倍！
+              大脑把关注度凭空放大了 2 倍！
             </div>
           )}
         </div>
 
-        {/* BOTTOM PANEL: Reality 23% (Crisp Sky & Mint) */}
+        {/* BOTTOM PANEL: Actual Reality 23% */}
         <div
           style={{
             opacity: bottomEnter,
-            translate: `0px ${interpolate(bottomEnter, [0, 1], [28, 0])}px`,
+            translate: `0px ${interpolate(bottomEnter, [0, 1], [30, 0])}px`,
             width: "100%",
-            padding: "24px 28px 22px 28px",
-            borderRadius: 28,
+            padding: "28px 30px 26px 30px",
+            borderRadius: 30,
             background:
               "linear-gradient(180deg, rgba(32, 66, 98, 0.90) 0%, rgba(28, 56, 86, 0.92) 100%)",
             border: `2px solid ${SPOTLIGHT_COLORS.mint}88`,
@@ -319,10 +313,9 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
-            gap: 18,
+            gap: 20,
           }}
         >
-          {/* Header + Big Number */}
           <div
             style={{
               display: "flex",
@@ -330,34 +323,34 @@ export const Scene3PerceptionVsReality: React.FC = () => {
               justifyContent: "space-between",
             }}
           >
-            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               <div
                 style={{
-                  fontFamily: SPOTLIGHT_FONTS.mono,
-                  fontSize: 19,
+                  fontFamily: SPOTLIGHT_FONTS.sans,
+                  fontSize: 24,
                   fontWeight: 800,
                   color: SPOTLIGHT_COLORS.mintBright,
-                  letterSpacing: 2,
+                  letterSpacing: 1.5,
                 }}
               >
-                ACTUAL REALITY · 现实中的真相
+                现实中的真相
               </div>
               <div
                 style={{
                   fontFamily: SPOTLIGHT_FONTS.sans,
-                  fontSize: 32,
+                  fontSize: 36,
                   fontWeight: 900,
                   color: SPOTLIGHT_COLORS.white,
                 }}
               >
-                “其实大多数人都在走神”
+                “大多数人都在走神”
               </div>
             </div>
 
             <div
               style={{
                 fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 78,
+                fontSize: 84,
                 fontWeight: 900,
                 color: SPOTLIGHT_COLORS.mintBright,
                 lineHeight: 1,
@@ -368,11 +361,10 @@ export const Scene3PerceptionVsReality: React.FC = () => {
             </div>
           </div>
 
-          {/* Progress Bar */}
           <div
             style={{
               width: "100%",
-              height: 16,
+              height: 18,
               borderRadius: 99,
               backgroundColor: "rgba(255, 255, 255, 0.12)",
               overflow: "hidden",

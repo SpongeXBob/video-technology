@@ -4,21 +4,15 @@ import { SAFE_AREA, SPOTLIGHT_COLORS, SPOTLIGHT_FONTS } from "../theme";
 
 /**
  * Act 1: Hook & Giant Spotlight Rig (frames 0..300, 0.00s..10.00s)
- * Beat-locked to 《若如初见》:
- * - f=2   (0.05s): Hero line 1 "衣服沾了块油渍，" punches in
- * - f=26  (0.85s): Hero line 2 "觉得全地铁都在笑你？" punches in
- * - f=64..82:      Hero glides up & shrinks into luminous top pill
- * - f=81  (2.71s): Myth card "所有人都在盯着我" slams in
- * - f=129 (4.31s): Coral blade slashes "所有人" + reality tag snaps in
- * - f=177 (5.90s): Theatrical Spotlight Rig descends into stage
- * - f=201 (6.70s): Lamp flickers on (stage 1)
- * - f=225 (7.49s): Lamp widens + orbiting gaze icons pop in
- * - f=257 (8.56s): Full radiant golden spotlight cone + badge "聚光灯效应"
+ * Single-focus design: 100% pure Chinese, zero competing bottom essay card!
+ * - f=2..64:   Centered hero question punches in ("衣服沾了块油渍，/ 觉得全地铁都在笑你？")
+ * - f=64..82:  Hero glides up into top reminder pill
+ * - f=81..175: Centered myth ("所有人都在盯着我") slashed -> "其实，根本没人在意"
+ * - f=176..300: Giant theatrical spotlight descends, lights up in 3 beats -> badge "聚 光 灯 效 应" + single steady takeaway line
  */
 export const Scene1SpotlightHook: React.FC = () => {
   const frame = useCurrentFrame();
 
-  // Opening Hero Lines
   const line1Enter = interpolate(frame, [1, 14], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -30,7 +24,6 @@ export const Scene1SpotlightHook: React.FC = () => {
     easing: Easing.out(Easing.back(1.35)),
   });
 
-  // Morph Hero -> Top Pill
   const morphProgress = interpolate(frame, [64, 82], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -47,14 +40,13 @@ export const Scene1SpotlightHook: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const pillScale = interpolate(morphProgress, [0, 1], [1.28, 1]);
+  const pillScale = interpolate(morphProgress, [0, 1], [1.26, 1]);
   const pillGlideY = interpolate(morphProgress, [0, 1], [80, 0]);
 
-  // Phase 2: Myth + Slash
   const mythEnter = interpolate(frame, [79, 93], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.5)),
+    easing: Easing.out(Easing.back(1.45)),
   });
   const slashProgress = interpolate(frame, [128, 144], [0, 1], {
     extrapolateLeft: "clamp",
@@ -71,14 +63,12 @@ export const Scene1SpotlightHook: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  // Phase 3: Giant Stage Spotlight Rig
   const rigEnter = interpolate(frame, [175, 195], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  // 3-step light power-up synced to f=201, f=225, f=257
   const beamStep1 = interpolate(frame, [200, 207], [0, 0.36], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -105,15 +95,21 @@ export const Scene1SpotlightHook: React.FC = () => {
     easing: Easing.out(Easing.back(1.5)),
   });
 
+  const takeawayReveal = interpolate(frame, [186, 202], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+
   const stainPulse = 0.72 + 0.28 * Math.sin(frame * 0.25);
 
   const eyePositions = [
-    { x: 112, y: 310, rot: "12deg" },
-    { x: 648, y: 300, rot: "-14deg" },
-    { x: 88, y: 455, rot: "4deg" },
-    { x: 672, y: 450, rot: "-6deg" },
-    { x: 148, y: 585, rot: "-12deg" },
-    { x: 616, y: 580, rot: "14deg" },
+    { x: 112, y: 310 },
+    { x: 648, y: 300 },
+    { x: 88, y: 455 },
+    { x: 672, y: 450 },
+    { x: 148, y: 585 },
+    { x: 616, y: 580 },
   ];
 
   return (
@@ -122,7 +118,7 @@ export const Scene1SpotlightHook: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 20,
+          top: SAFE_AREA.top + 24,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
           display: "flex",
@@ -141,7 +137,7 @@ export const Scene1SpotlightHook: React.FC = () => {
             border: `1.5px solid ${SPOTLIGHT_COLORS.gold}88`,
             color: SPOTLIGHT_COLORS.goldBright,
             fontFamily: SPOTLIGHT_FONTS.sans,
-            fontSize: 24,
+            fontSize: 25,
             fontWeight: 800,
             letterSpacing: 1.5,
             boxShadow: "0 6px 24px rgba(255, 209, 102, 0.18)",
@@ -156,10 +152,10 @@ export const Scene1SpotlightHook: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            top: SAFE_AREA.top + 40,
+            top: SAFE_AREA.top + 20,
             left: SAFE_AREA.left,
             width: SAFE_AREA.width,
-            height: SAFE_AREA.height - 200,
+            height: SAFE_AREA.height - 40,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
@@ -172,22 +168,21 @@ export const Scene1SpotlightHook: React.FC = () => {
             zIndex: 30,
           }}
         >
-          {/* Decorative mini spotlight emblem */}
           <div
             style={{
               opacity: line1Enter,
-              padding: "10px 24px",
+              padding: "10px 26px",
               borderRadius: 999,
               backgroundColor: "rgba(56, 189, 248, 0.18)",
               border: `1.5px solid ${SPOTLIGHT_COLORS.skyBright}66`,
               color: SPOTLIGHT_COLORS.skyBright,
-              fontFamily: SPOTLIGHT_FONTS.mono,
-              fontSize: 22,
+              fontFamily: SPOTLIGHT_FONTS.sans,
+              fontSize: 24,
               fontWeight: 800,
               letterSpacing: 3,
             }}
           >
-            PSYCHOLOGY · 心理冷知识
+            心理冷知识
           </div>
 
           <div
@@ -195,7 +190,7 @@ export const Scene1SpotlightHook: React.FC = () => {
               opacity: line1Enter,
               translate: `0px ${interpolate(line1Enter, [0, 1], [32, 0])}px`,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 64,
+              fontSize: 66,
               fontWeight: 900,
               color: SPOTLIGHT_COLORS.white,
               letterSpacing: 2,
@@ -210,7 +205,7 @@ export const Scene1SpotlightHook: React.FC = () => {
               opacity: line2Enter,
               scale: `${interpolate(line2Enter, [0, 1], [0.85, 1])}`,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 66,
+              fontSize: 68,
               fontWeight: 900,
               color: SPOTLIGHT_COLORS.goldBright,
               letterSpacing: 2,
@@ -223,30 +218,29 @@ export const Scene1SpotlightHook: React.FC = () => {
         </div>
       )}
 
-      {/* Phase 2: Myth Slam + Coral Slash (f=78..184) */}
+      {/* Phase 2: Single-Focus Myth Slam + Coral Slash (f=78..184) */}
       {frame >= 78 && frame < 185 && (
         <div
           style={{
             position: "absolute",
-            top: SAFE_AREA.top + 110,
+            top: SAFE_AREA.top + 80,
             left: SAFE_AREA.left,
             width: SAFE_AREA.width,
-            height: 820,
+            height: SAFE_AREA.height - 140,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            gap: 42,
+            gap: 46,
             opacity: mythFadeOut,
           }}
         >
-          {/* Floating Nervous Thought Bubble */}
           <div
             style={{
               opacity: mythEnter,
               scale: `${interpolate(mythEnter, [0, 1], [0.82, 1])}`,
               position: "relative",
-              padding: "34px 48px",
+              padding: "38px 50px",
               borderRadius: 30,
               backgroundColor: SPOTLIGHT_COLORS.cardBgStrong,
               border: `2px solid ${SPOTLIGHT_COLORS.coral}77`,
@@ -254,19 +248,19 @@ export const Scene1SpotlightHook: React.FC = () => {
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              gap: 14,
+              gap: 16,
             }}
           >
             <div
               style={{
-                fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 20,
+                fontFamily: SPOTLIGHT_FONTS.sans,
+                fontSize: 22,
                 fontWeight: 800,
                 color: SPOTLIGHT_COLORS.coralBright,
                 letterSpacing: 3,
               }}
             >
-              INNER ANXIETY · 大脑警报
+              你的大脑警报
             </div>
 
             <div
@@ -280,7 +274,6 @@ export const Scene1SpotlightHook: React.FC = () => {
               }}
             >
               “<span style={{ color: SPOTLIGHT_COLORS.coralBright }}>所有人</span>都在盯着我”
-              {/* Coral Slash Blade */}
               <div
                 style={{
                   position: "absolute",
@@ -297,19 +290,18 @@ export const Scene1SpotlightHook: React.FC = () => {
             </div>
           </div>
 
-          {/* Reality Reversal Snap */}
           <div
             style={{
               opacity: realitySnap,
               scale: `${interpolate(realitySnap, [0, 1], [0.82, 1])}`,
               translate: `0px ${interpolate(realitySnap, [0, 1], [24, 0])}px`,
-              padding: "20px 44px",
+              padding: "22px 46px",
               borderRadius: 24,
-              backgroundColor: "rgba(52, 211, 153, 0.20)",
+              backgroundColor: "rgba(52, 211, 153, 0.22)",
               border: `2px solid ${SPOTLIGHT_COLORS.mintBright}`,
               color: SPOTLIGHT_COLORS.white,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 48,
+              fontSize: 50,
               fontWeight: 900,
               letterSpacing: 2,
               boxShadow: "0 0 36px rgba(52, 211, 153, 0.28)",
@@ -325,18 +317,46 @@ export const Scene1SpotlightHook: React.FC = () => {
         <div
           style={{
             position: "absolute",
-            top: SAFE_AREA.top + 88,
+            top: SAFE_AREA.top + 100,
             left: SAFE_AREA.left,
             width: SAFE_AREA.width,
-            height: 920,
+            height: SAFE_AREA.height - 120,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 28,
             opacity: rigEnter,
-            translate: `0px ${interpolate(rigEnter, [0, 1], [-45, 0])}px`,
+            translate: `0px ${interpolate(rigEnter, [0, 1], [-40, 0])}px`,
           }}
         >
+          {/* Single Glanceable Headline Right Above the Spotlight */}
+          <div
+            style={{
+              opacity: takeawayReveal,
+              fontFamily: SPOTLIGHT_FONTS.sans,
+              fontSize: 44,
+              fontWeight: 900,
+              color: SPOTLIGHT_COLORS.white,
+              letterSpacing: 1.5,
+              textAlign: "center",
+            }}
+          >
+            大脑偷偷给你打了
+            <span
+              style={{
+                color: SPOTLIGHT_COLORS.goldBright,
+                textShadow: "0 0 24px rgba(255, 209, 102, 0.65)",
+              }}
+            >
+              「聚光灯」
+            </span>
+          </div>
+
           <svg
             width={800}
-            height={820}
-            viewBox="0 0 800 820"
+            height={720}
+            viewBox="0 0 800 720"
             style={{ overflow: "visible" }}
           >
             <defs>
@@ -355,35 +375,34 @@ export const Scene1SpotlightHook: React.FC = () => {
             {/* Overhead Truss Bar */}
             <rect
               x={180}
-              y={16}
+              y={14}
               width={440}
               height={12}
               rx={6}
               fill="#5B7BAE"
-              opacity={0.7}
+              opacity={0.72}
             />
-            <line x1={260} y1={0} x2={260} y2={20} stroke="#7B9ED4" strokeWidth={4} />
-            <line x1={540} y1={0} x2={540} y2={20} stroke="#7B9ED4" strokeWidth={4} />
+            <line x1={260} y1={0} x2={260} y2={18} stroke="#7B9ED4" strokeWidth={4} />
+            <line x1={540} y1={0} x2={540} y2={18} stroke="#7B9ED4" strokeWidth={4} />
 
             {/* Spotlight Cone Beam */}
             <polygon
-              points={`362,102 438,102 ${400 + 250 * Math.max(0.45, beamPower)},685 ${400 - 250 * Math.max(0.45, beamPower)},685`}
+              points={`362,100 438,100 ${400 + 250 * Math.max(0.45, beamPower)},665 ${400 - 250 * Math.max(0.45, beamPower)},665`}
               fill="url(#stageConeGrad)"
             />
 
             {/* Spotlight Housing Lamp */}
             <g>
-              <rect x={386} y={24} width={28} height={24} rx={6} fill="#7B9ED4" />
+              <rect x={386} y={22} width={28} height={24} rx={6} fill="#7B9ED4" />
               <path
-                d="M352 46 L448 46 L462 104 L338 104 Z"
+                d="M352 44 L448 44 L462 102 L338 102 Z"
                 fill="#304A76"
                 stroke="#A5C8FF"
                 strokeWidth={3}
               />
-              {/* Lamp Lens Glow */}
               <ellipse
                 cx={400}
-                cy={104}
+                cy={102}
                 rx={58}
                 ry={13}
                 fill={beamPower > 0.1 ? "#FFF4BD" : "#4E6B9B"}
@@ -394,14 +413,14 @@ export const Scene1SpotlightHook: React.FC = () => {
             {/* Illuminated Floor Pool */}
             <ellipse
               cx={400}
-              cy={685}
+              cy={665}
               rx={255}
               ry={44}
               fill="url(#floorPoolGrad)"
             />
             <ellipse
               cx={400}
-              cy={685}
+              cy={665}
               rx={210}
               ry={32}
               fill="none"
@@ -411,77 +430,66 @@ export const Scene1SpotlightHook: React.FC = () => {
               strokeDasharray="10 8"
             />
 
-            {/* Protagonist Silhouette in Center of Spotlight */}
+            {/* Protagonist Silhouette */}
             <g>
-              {/* Soft rim halo */}
               <circle
                 cx={400}
-                cy={410}
+                cy={395}
                 r={58}
                 fill="#FFF4BD"
                 opacity={0.22 * beamPower}
               />
-              {/* Head */}
               <circle
                 cx={400}
-                cy={410}
+                cy={395}
                 r={44}
                 fill="#E8F1FF"
                 stroke={SPOTLIGHT_COLORS.goldBright}
                 strokeWidth={beamPower > 0.5 ? 4 : 2}
               />
-              {/* Sweating / nervous minimalist eyes */}
-              <circle cx={386} cy={406} r={4.5} fill="#1E3254" />
-              <circle cx={414} cy={406} r={4.5} fill="#1E3254" />
+              <circle cx={386} cy={391} r={4.5} fill="#1E3254" />
+              <circle cx={414} cy={391} r={4.5} fill="#1E3254" />
               <path
-                d="M390 425 Q400 420 410 425"
+                d="M390 410 Q400 405 410 410"
                 fill="none"
                 stroke="#1E3254"
                 strokeWidth={3.5}
                 strokeLinecap="round"
               />
-              {/* Cute sweat drop */}
               <path
-                d="M432 388 Q438 398 432 404 Q426 398 432 388 Z"
+                d="M432 373 Q438 383 432 389 Q426 383 432 373 Z"
                 fill={SPOTLIGHT_COLORS.skyBright}
                 opacity={0.9}
               />
 
-              {/* Torso / Shirt */}
               <path
-                d="M328 565 C328 486 356 462 400 462 C444 462 472 486 472 565 L462 672 L338 672 Z"
+                d="M328 550 C328 471 356 447 400 447 C444 447 472 471 472 550 L462 652 L338 652 Z"
                 fill="#D7E7FF"
                 stroke="#FFFFFF"
                 strokeWidth={3}
               />
 
-              {/* Tiny pulsing coral oil stain on shirt! */}
+              {/* Pulsing tiny oil stain */}
               <circle
                 cx={422}
-                cy={542}
+                cy={527}
                 r={13 + 3 * stainPulse}
                 fill={SPOTLIGHT_COLORS.coral}
                 opacity={0.35 * stainPulse}
               />
-              <circle
-                cx={422}
-                cy={542}
-                r={9}
-                fill={SPOTLIGHT_COLORS.coral}
-              />
-              {/* Callout pointer to stain */}
+              <circle cx={422} cy={527} r={9} fill={SPOTLIGHT_COLORS.coral} />
               <line
                 x1={434}
-                y1={542}
+                y1={527}
                 x2={500}
-                y2={524}
+                y2={509}
                 stroke={SPOTLIGHT_COLORS.coralBright}
                 strokeWidth={2.5}
                 strokeDasharray="4 4"
               />
               <rect
                 x={502}
-                y={504}
+                y={489}
                 width={116}
                 height={38}
                 rx={12}
@@ -491,7 +499,7 @@ export const Scene1SpotlightHook: React.FC = () => {
               />
               <text
                 x={560}
-                y={530}
+                y={515}
                 textAnchor="middle"
                 fill={SPOTLIGHT_COLORS.white}
                 fontFamily={SPOTLIGHT_FONTS.sans}
@@ -507,7 +515,7 @@ export const Scene1SpotlightHook: React.FC = () => {
               <g
                 key={`eye-${i}`}
                 opacity={eyesReveal}
-                transform={`translate(${pos.x}, ${pos.y})`}
+                transform={`translate(${pos.x}, ${pos.y - 15})`}
               >
                 <ellipse
                   cx={0}
@@ -537,31 +545,20 @@ export const Scene1SpotlightHook: React.FC = () => {
           {/* Golden Spotlight Effect Badge Stamp */}
           <div
             style={{
-              position: "absolute",
-              left: 0,
-              right: 0,
-              top: 726,
-              display: "flex",
-              justifyContent: "center",
               opacity: badgeReveal,
               scale: `${interpolate(badgeReveal, [0, 1], [1.3, 1])}`,
+              padding: "18px 50px",
+              borderRadius: 22,
+              background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.gold} 0%, ${SPOTLIGHT_COLORS.goldBright} 100%)`,
+              color: SPOTLIGHT_COLORS.inkDark,
+              fontFamily: SPOTLIGHT_FONTS.sans,
+              fontSize: 44,
+              fontWeight: 900,
+              letterSpacing: 6,
+              boxShadow: "0 10px 38px rgba(255, 209, 102, 0.55)",
             }}
           >
-            <div
-              style={{
-                padding: "16px 42px",
-                borderRadius: 20,
-                background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.gold} 0%, ${SPOTLIGHT_COLORS.goldBright} 100%)`,
-                color: SPOTLIGHT_COLORS.inkDark,
-                fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 40,
-                fontWeight: 900,
-                letterSpacing: 5,
-                boxShadow: "0 10px 38px rgba(255, 209, 102, 0.55)",
-              }}
-            >
-              聚 光 灯 效 应
-            </div>
+            聚 光 灯 效 应
           </div>
         </div>
       )}

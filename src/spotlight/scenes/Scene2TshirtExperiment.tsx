@@ -3,13 +3,9 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { SAFE_AREA, SPOTLIGHT_COLORS, SPOTLIGHT_FONTS } from "../theme";
 
 /**
- * Act 2: Cornell University Classic Experiment — "Embarrassing T-Shirt" (f=300..512)
- * Beat-locked to 《若如初见》:
- * - f=300: Lab dossier header slides in (Cornell University · Gilovich 2000)
- * - f=320: Hilariously awkward "社死印花 T 恤" card pops in
- * - f=368: Classroom seating grid (12 classmates) + volunteer enters front
- * - f=404: Question radar ripples radiate across the classroom
- * - f=478..512: Tension builds into the Act 3 data comparison drop
+ * Act 2: Cornell University Classic Experiment — "显眼包 T 恤" (f=300..512)
+ * Single-focus design: 100% pure Chinese, zero English, zero competing bottom card!
+ * One calm, unified vertical visual flow that stays stable for a full 7.1 seconds.
  */
 export const Scene2TshirtExperiment: React.FC = () => {
   const frame = useCurrentFrame();
@@ -20,13 +16,13 @@ export const Scene2TshirtExperiment: React.FC = () => {
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  const shirtEnter = interpolate(frame, [318, 336], [0, 1], {
+  const shirtEnter = interpolate(frame, [316, 334], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.45)),
+    easing: Easing.out(Easing.back(1.4)),
   });
 
-  const classroomEnter = interpolate(frame, [366, 388], [0, 1], {
+  const classroomEnter = interpolate(frame, [364, 386], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
@@ -37,22 +33,22 @@ export const Scene2TshirtExperiment: React.FC = () => {
     extrapolateRight: "clamp",
   });
 
-  const questionPop = interpolate(frame, [430, 448], [0, 1], {
+  const questionPop = interpolate(frame, [428, 446], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
-    easing: Easing.out(Easing.back(1.5)),
+    easing: Easing.out(Easing.back(1.45)),
   });
 
   const radarCycle = ((frame - 403) % 36) / 36;
   const radarCycle2 = ((frame - 403 + 18) % 36) / 36;
 
-  // 12 classmates in 3 rows x 4 columns (generous clearance above volunteer)
+  // 12 classmates in 3 rows x 4 columns
   const seats: { x: number; y: number }[] = [];
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 4; col++) {
       seats.push({
         x: 135 + col * 176,
-        y: 74 + row * 86,
+        y: 78 + row * 94,
       });
     }
   }
@@ -62,56 +58,55 @@ export const Scene2TshirtExperiment: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 18,
+          top: SAFE_AREA.top + 22,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 220,
+          height: SAFE_AREA.height - 44,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          gap: 24,
+          justifyContent: "center",
+          gap: 28,
         }}
       >
-        {/* Top Lab Dossier Pill */}
+        {/* Clean Pure-Chinese Header Pill */}
         <div
           style={{
             opacity: headerEnter,
             translate: `0px ${interpolate(headerEnter, [0, 1], [-18, 0])}px`,
-            padding: "10px 28px",
+            padding: "12px 32px",
             borderRadius: 999,
             backgroundColor: "rgba(56, 189, 248, 0.18)",
             border: `1.5px solid ${SPOTLIGHT_COLORS.skyBright}88`,
             color: SPOTLIGHT_COLORS.skyBright,
-            fontFamily: SPOTLIGHT_FONTS.mono,
-            fontSize: 22,
-            fontWeight: 800,
+            fontFamily: SPOTLIGHT_FONTS.sans,
+            fontSize: 26,
+            fontWeight: 900,
             letterSpacing: 2,
           }}
         >
-          CORNELL UNIV. · 康奈尔大学经典实验 (2000)
+          康奈尔大学经典实验
         </div>
 
-        {/* Upper Card: The Embarrassing T-Shirt */}
+        {/* Upper Card: Awkward T-Shirt */}
         <div
           style={{
             opacity: shirtEnter,
-            scale: `${interpolate(shirtEnter, [0, 1], [0.86, 1])}`,
+            scale: `${interpolate(shirtEnter, [0, 1], [0.88, 1])}`,
             width: "100%",
-            padding: "24px 32px",
-            borderRadius: 28,
+            padding: "28px 34px",
+            borderRadius: 30,
             backgroundColor: SPOTLIGHT_COLORS.cardBg,
             border: `2px solid ${SPOTLIGHT_COLORS.cardBorder}`,
-            boxShadow: "0 14px 36px rgba(10, 20, 40, 0.35)",
+            boxShadow: "0 16px 40px rgba(10, 20, 40, 0.35)",
             boxSizing: "border-box",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 28,
+            gap: 30,
           }}
         >
-          {/* Cute Awkward T-Shirt Vector */}
           <svg width={210} height={210} viewBox="0 0 210 210">
-            {/* Shirt Silhouette */}
             <path
               d="M66 28 L86 24 Q105 42 124 24 L144 28 L194 64 L172 102 L150 88 L150 186 L60 186 L60 88 L38 102 L16 64 Z"
               fill={SPOTLIGHT_COLORS.coral}
@@ -119,30 +114,27 @@ export const Scene2TshirtExperiment: React.FC = () => {
               strokeWidth={4}
               strokeLinejoin="round"
             />
-            {/* Collar */}
             <path
               d="M84 24 Q105 48 126 24"
               fill="none"
               stroke="#FFE4EC"
               strokeWidth={4}
             />
-            {/* Goofy Retro Portrait Print in Center */}
             <rect
-              x={76}
-              y={66}
-              width={58}
-              height={72}
+              x={74}
+              y={64}
+              width={62}
+              height={76}
               rx={10}
               fill="#FFF3C4"
               stroke="#1B2E4E"
               strokeWidth={3}
             />
-            {/* Goofy face icon */}
-            <circle cx={105} cy={95} r={16} fill="#FFD166" stroke="#1B2E4E" strokeWidth={2.5} />
-            <circle cx={99} cy={92} r={2.5} fill="#1B2E4E" />
-            <circle cx={111} cy={92} r={2.5} fill="#1B2E4E" />
+            <circle cx={105} cy={93} r={16} fill="#FFD166" stroke="#1B2E4E" strokeWidth={2.5} />
+            <circle cx={99} cy={90} r={2.5} fill="#1B2E4E" />
+            <circle cx={111} cy={90} r={2.5} fill="#1B2E4E" />
             <path
-              d="M97 101 Q105 109 113 101"
+              d="M97 99 Q105 107 113 99"
               fill="none"
               stroke="#1B2E4E"
               strokeWidth={2.5}
@@ -153,49 +145,32 @@ export const Scene2TshirtExperiment: React.FC = () => {
               y={131}
               textAnchor="middle"
               fill="#1B2E4E"
-              fontFamily={SPOTLIGHT_FONTS.mono}
-              fontSize={12}
+              fontFamily={SPOTLIGHT_FONTS.sans}
+              fontSize={16}
               fontWeight={900}
             >
-              AWKWARD
+              显眼包
             </text>
           </svg>
 
-          {/* Experiment Setup Copy */}
           <div
             style={{
               flex: 1,
               display: "flex",
               flexDirection: "column",
-              gap: 12,
+              gap: 14,
             }}
           >
             <div
               style={{
-                display: "inline-flex",
-                alignSelf: "flex-start",
-                padding: "6px 16px",
-                borderRadius: 10,
-                backgroundColor: SPOTLIGHT_COLORS.coralSoft,
-                border: `1.5px solid ${SPOTLIGHT_COLORS.coralBright}`,
-                color: SPOTLIGHT_COLORS.coralBright,
                 fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 20,
-                fontWeight: 800,
-              }}
-            >
-              实验道具 · 超尴尬印花 T 恤
-            </div>
-            <div
-              style={{
-                fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 36,
+                fontSize: 42,
                 fontWeight: 900,
                 color: SPOTLIGHT_COLORS.white,
-                lineHeight: 1.3,
+                lineHeight: 1.32,
               }}
             >
-              让大学生穿上它
+              穿上这件「丑 T 恤」
               <br />
               <span style={{ color: SPOTLIGHT_COLORS.goldBright }}>
                 独自走进满员教室
@@ -204,97 +179,62 @@ export const Scene2TshirtExperiment: React.FC = () => {
             <div
               style={{
                 fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 22,
+                fontSize: 24,
                 color: SPOTLIGHT_COLORS.iceMuted,
-                fontWeight: 500,
+                fontWeight: 600,
               }}
             >
-              吉洛维奇团队 · 社交关注度实测
+              心理学家吉洛维奇 · 真实课堂实测
             </div>
           </div>
         </div>
 
-        {/* Lower Card: Full Classroom + Radar Question */}
+        {/* Lower Card: Full Classroom + One Clear Question */}
         <div
           style={{
             opacity: classroomEnter,
             translate: `0px ${interpolate(classroomEnter, [0, 1], [28, 0])}px`,
             width: "100%",
-            flex: 1,
-            borderRadius: 28,
+            borderRadius: 30,
             backgroundColor: SPOTLIGHT_COLORS.cardBg,
             border: `2px solid ${SPOTLIGHT_COLORS.sky}66`,
             boxShadow: "0 16px 40px rgba(10, 20, 40, 0.36)",
-            padding: "20px 20px 16px 20px",
+            padding: "24px 20px 26px 20px",
             boxSizing: "border-box",
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            justifyContent: "space-between",
+            gap: 20,
           }}
         >
-          <div
-            style={{
-              width: "100%",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              padding: "0 14px",
-              boxSizing: "border-box",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 20,
-                fontWeight: 800,
-                color: SPOTLIGHT_COLORS.skyBright,
-                letterSpacing: 1.5,
-              }}
-            >
-              CLASSROOM · 满员教室俯视图
-            </span>
-            <span
-              style={{
-                fontFamily: SPOTLIGHT_FONTS.sans,
-                fontSize: 20,
-                fontWeight: 700,
-                color: SPOTLIGHT_COLORS.goldBright,
-              }}
-            >
-              受试者入场 →
-            </span>
-          </div>
-
-          <svg width={760} height={415} viewBox="0 0 760 415">
-            {/* Classroom Floor Grid */}
+          <svg width={760} height={470} viewBox="0 0 760 470">
             <rect
               x={28}
               y={14}
               width={704}
-              height={386}
+              height={442}
               rx={22}
               fill="rgba(22, 37, 64, 0.56)"
               stroke="rgba(165, 208, 255, 0.22)"
               strokeWidth={2}
             />
 
-            {/* Radar Ripples emanating from Volunteer at bottom center (380, 352) */}
+            {/* Radar Ripples emanating from Volunteer at bottom center */}
             {radarActive > 0.05 && (
               <g opacity={radarActive}>
                 <circle
                   cx={380}
-                  cy={352}
-                  r={30 + radarCycle * 310}
+                  cy={398}
+                  r={30 + radarCycle * 340}
                   fill="none"
                   stroke={SPOTLIGHT_COLORS.goldBright}
                   strokeWidth={3}
-                  opacity={(1 - radarCycle) * 0.7}
+                  opacity={(1 - radarCycle) * 0.72}
                 />
                 <circle
                   cx={380}
-                  cy={352}
-                  r={30 + radarCycle2 * 310}
+                  cy={398}
+                  r={30 + radarCycle2 * 340}
                   fill="none"
                   stroke={SPOTLIGHT_COLORS.skyBright}
                   strokeWidth={2.5}
@@ -307,7 +247,7 @@ export const Scene2TshirtExperiment: React.FC = () => {
             {seats.map((seat, idx) => {
               const seatPop = interpolate(
                 frame,
-                [370 + idx * 2, 384 + idx * 2],
+                [368 + idx * 2, 382 + idx * 2],
                 [0, 1],
                 { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
               );
@@ -317,7 +257,6 @@ export const Scene2TshirtExperiment: React.FC = () => {
                   opacity={seatPop}
                   transform={`translate(${seat.x}, ${seat.y})`}
                 >
-                  {/* Desk */}
                   <rect
                     x={-48}
                     y={-28}
@@ -326,7 +265,6 @@ export const Scene2TshirtExperiment: React.FC = () => {
                     rx={6}
                     fill="rgba(148, 197, 255, 0.20)"
                   />
-                  {/* Student Avatar */}
                   <circle
                     cx={0}
                     cy={10}
@@ -336,16 +274,13 @@ export const Scene2TshirtExperiment: React.FC = () => {
                     strokeWidth={2.5}
                   />
                   <circle cx={0} cy={4} r={8} fill="#D5E8FF" />
-                  <path
-                    d="M-12 24 C-12 16 12 16 12 24"
-                    fill="#D5E8FF"
-                  />
+                  <path d="M-12 24 C-12 16 12 16 12 24" fill="#D5E8FF" />
                 </g>
               );
             })}
 
-            {/* Volunteer Entering in Awkward Coral Shirt */}
-            <g transform="translate(380, 352)">
+            {/* Volunteer Entering */}
+            <g transform="translate(380, 398)">
               <circle
                 cx={0}
                 cy={0}
@@ -373,23 +308,23 @@ export const Scene2TshirtExperiment: React.FC = () => {
             </g>
           </svg>
 
-          {/* Floating Question Banner */}
+          {/* Single Focused Question Banner */}
           <div
             style={{
               opacity: questionPop,
               scale: `${interpolate(questionPop, [0, 1], [0.88, 1])}`,
-              padding: "12px 32px",
-              borderRadius: 18,
-              backgroundColor: "rgba(255, 209, 102, 0.22)",
-              border: `2px solid ${SPOTLIGHT_COLORS.goldBright}`,
-              color: SPOTLIGHT_COLORS.white,
+              padding: "16px 36px",
+              borderRadius: 20,
+              background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.gold} 0%, ${SPOTLIGHT_COLORS.goldBright} 100%)`,
+              color: SPOTLIGHT_COLORS.inkDark,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 30,
+              fontSize: 34,
               fontWeight: 900,
-              letterSpacing: 1,
+              letterSpacing: 1.5,
+              boxShadow: "0 8px 28px rgba(255, 209, 102, 0.45)",
             }}
           >
-            ❓ 到底有多少同学，注意到了这件丑衣服？
+            猜猜看：有多少同学注意到了？
           </div>
         </div>
       </div>

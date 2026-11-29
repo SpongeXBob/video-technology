@@ -13,11 +13,7 @@ import {
   SpotlightBackground,
   SpotlightBgMode,
 } from "./components/SpotlightBackground";
-import {
-  SpotlightAccent,
-  SpotlightEditorialBeat,
-  SpotlightEditorialCard,
-} from "./components/SpotlightEditorialCard";
+import { SpotlightAccent } from "./components/SpotlightEditorialCard";
 import { SpotlightMusicHeader } from "./components/SpotlightMusicHeader";
 import { Scene1SpotlightHook } from "./scenes/Scene1SpotlightHook";
 import { Scene2TshirtExperiment } from "./scenes/Scene2TshirtExperiment";
@@ -31,109 +27,11 @@ export interface SpotlightVideoProps {
 
 const TOTAL_FRAMES = bgmData.totalFrames; // 1560 frames (52.00s @ 30fps)
 
-const EDITORIAL_BEATS: SpotlightEditorialBeat[] = [
-  {
-    id: "s01",
-    startFrame: 80,
-    endFrame: 175,
-    eyebrow: "01 · 社恐日常",
-    headline: "你以为「全宇宙」都在看你",
-    highlight: "「全宇宙」",
-    subline: "出了一点小糗，感觉瞬间社死现场",
-    accent: "coral",
-  },
-  {
-    id: "s02",
-    startFrame: 176,
-    endFrame: 298,
-    eyebrow: "01 · 心理机制",
-    headline: "大脑自动给你打了「聚光灯」",
-    highlight: "「聚光灯」",
-    subline: "心理学把这种错觉，叫做聚光灯效应",
-    accent: "gold",
-  },
-  {
-    id: "s03",
-    startFrame: 300,
-    endFrame: 403,
-    eyebrow: "02 · 康奈尔大学实验",
-    headline: "穿上「尴尬 T 恤」走进满员教室",
-    highlight: "「尴尬 T 恤」",
-    subline: "心理学家吉洛维奇，测出了惊人的认知落差",
-    accent: "sky",
-  },
-  {
-    id: "s04",
-    startFrame: 404,
-    endFrame: 510,
-    eyebrow: "02 · 灵魂拷问",
-    headline: "你猜，有多少同学注意到了？",
-    highlight: "多少同学",
-    subline: "接下来，看「主观感觉」与「残酷真相」的对比 →",
-    accent: "gold",
-  },
-  {
-    id: "s05",
-    startFrame: 512,
-    endFrame: 662,
-    eyebrow: "03 · 主观错觉",
-    headline: "受试者以为「50%」的人在笑他",
-    highlight: "「50%」",
-    subline: "那种如芒在背的尴尬感，真实得令人窒息",
-    accent: "coral",
-  },
-  {
-    id: "s06",
-    startFrame: 663,
-    endFrame: 845,
-    eyebrow: "03 · 真实数据",
-    headline: "实际注意到的，不到「23%」",
-    highlight: "「23%」",
-    subline: "你大脑把别人的关注度，凭空放大了整整两倍",
-    accent: "mint",
-  },
-  {
-    id: "s07",
-    startFrame: 847,
-    endFrame: 957,
-    eyebrow: "04 · 底层原因",
-    headline: "你永远是自己世界的「唯一主角」",
-    highlight: "「唯一主角」",
-    subline: "大脑以自我为坐标，误以为别人也拿着同款剧本",
-    accent: "gold",
-  },
-  {
-    id: "s08",
-    startFrame: 958,
-    endFrame: 1149,
-    eyebrow: "04 · 上帝视角",
-    headline: "镜头拉远：每个人头顶都有「一盏灯」",
-    highlight: "「一盏灯」",
-    subline: "你担心衣服沾了油，旁边的人正焦虑自己发型乱了",
-    accent: "gold",
-  },
-  {
-    id: "s09",
-    startFrame: 1150,
-    endFrame: 1347,
-    eyebrow: "04 · 治愈真相",
-    headline: "所有人都在忙着「在意自己」",
-    highlight: "「在意自己」",
-    subline: "根本没有那么多观众，在台下拿放大镜审视你",
-    accent: "mint",
-  },
-  {
-    id: "s10",
-    startFrame: 1349,
-    endFrame: 1558,
-    eyebrow: "05 · 终极治愈",
-    headline: "放过自己，你远比想象中「自由」",
-    highlight: "「自由」",
-    subline: "认清聚光灯效应，把内耗的电量留给真正重要的事",
-    accent: "gold",
-  },
-];
-
+/**
+ * Spotlight Effect (v2 — Single-Focus Pure-Chinese Edition)
+ * Zero competing bottom essay cards, zero storyboard step numbers, zero English labels.
+ * Every act presents ONE unified focal point so viewers enjoy animations effortlessly without pausing.
+ */
 export const SpotlightVideo: React.FC<SpotlightVideoProps> = ({
   showSafeZone = false,
 }) => {
@@ -224,8 +122,6 @@ export const SpotlightVideo: React.FC<SpotlightVideoProps> = ({
         </AbsoluteFill>
       )}
 
-      <SpotlightEditorialCard beats={EDITORIAL_BEATS} />
-
       <DouyinSafeArea visible={showSafeZone} />
 
       {/* ==================== STUDIO AUDIO PREVIEW LAYER ==================== */}
@@ -281,7 +177,7 @@ export const SpotlightVideo: React.FC<SpotlightVideoProps> = ({
       <Sequence from={663} durationInFrames={36}>
         <Audio src={staticFile("sfx_cinema/cinema_impact.wav")} volume={0.48} />
       </Sequence>
-      <Sequence from={790} durationInFrames={40}>
+      <Sequence from={785} durationInFrames={40}>
         <Audio src={staticFile("spotlight/sfx/warm_chime.wav")} volume={0.54} />
       </Sequence>
       <Sequence from={814} durationInFrames={35}>

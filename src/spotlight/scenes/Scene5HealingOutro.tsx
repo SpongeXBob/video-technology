@@ -3,14 +3,8 @@ import { AbsoluteFill, Easing, interpolate, useCurrentFrame } from "remotion";
 import { SAFE_AREA, SPOTLIGHT_COLORS, SPOTLIGHT_FONTS } from "../theme";
 
 /**
- * Act 5: Healing Outro — Turn Off the Spotlight (f=1349..1560)
- * Beat-locked to 《若如初见》 final resolution:
- * - f=1349 (44.96s): Luminous "STAGE SPOTLIGHT" switch card floats in (ON)
- * - f=1380..1396:    Switch glides smoothly from glaring ON -> peaceful OFF!
- * - f=1405 (46.82s): Myth "全世界都在盯着你的小失误" slashed out
- * - f=1436 (47.88s): Warm quote “世界并没有那么多观众” glows in
- * - f=1460 (48.68s): Radiant badge "聚 光 灯 效 应" stamps in on final strong beat!
- * - f=1488 (49.61s): Gentle CTA fades in as music resolves warmly to 52.0s
+ * Act 5: Healing Outro — Turn Off the Spotlight (f=1349..1560, 7.0s)
+ * Single-focus centered layout: 100% pure Chinese (开/关), zero competing bottom card!
  */
 export const Scene5HealingOutro: React.FC = () => {
   const frame = useCurrentFrame();
@@ -21,7 +15,6 @@ export const Scene5HealingOutro: React.FC = () => {
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
 
-  // Switch flips ON (0) -> OFF (1)
   const switchOff = interpolate(frame, [1380, 1396], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -59,25 +52,25 @@ export const Scene5HealingOutro: React.FC = () => {
       <div
         style={{
           position: "absolute",
-          top: SAFE_AREA.top + 16,
+          top: SAFE_AREA.top + 20,
           left: SAFE_AREA.left,
           width: SAFE_AREA.width,
-          height: SAFE_AREA.height - 230,
+          height: SAFE_AREA.height - 40,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 36,
+          gap: 44,
         }}
       >
-        {/* Tactile Spotlight Switch Card */}
+        {/* Tactile Spotlight Switch Card (100% Pure Chinese) */}
         <div
           style={{
             opacity: cardEnter,
             translate: `0px ${floatY + interpolate(cardEnter, [0, 1], [36, 0])}px`,
-            width: 460,
-            padding: "32px 34px 30px 34px",
-            borderRadius: 34,
+            width: 480,
+            padding: "36px 36px 34px 36px",
+            borderRadius: 36,
             background:
               switchOff > 0.5
                 ? "linear-gradient(155deg, rgba(44, 78, 114, 0.94) 0%, rgba(29, 54, 88, 0.96) 100%)"
@@ -94,27 +87,26 @@ export const Scene5HealingOutro: React.FC = () => {
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 20,
+            gap: 22,
             boxSizing: "border-box",
           }}
         >
           <div
             style={{
-              fontFamily: SPOTLIGHT_FONTS.mono,
-              fontSize: 20,
+              fontFamily: SPOTLIGHT_FONTS.sans,
+              fontSize: 24,
               color:
                 switchOff > 0.5
                   ? SPOTLIGHT_COLORS.mintBright
                   : SPOTLIGHT_COLORS.goldBright,
-              letterSpacing: 3,
-              fontWeight: 800,
+              letterSpacing: 4,
+              fontWeight: 900,
             }}
           >
-            INNER SPOTLIGHT
+            头顶的聚光灯
           </div>
 
-          {/* Lamp Icon whose beam dims gracefully when switched OFF */}
-          <svg width={170} height={116} viewBox="0 0 170 116">
+          <svg width={180} height={120} viewBox="0 0 170 116">
             <defs>
               <linearGradient id="outroBeam" x1="0" y1="0" x2="0" y2="1">
                 <stop
@@ -150,7 +142,7 @@ export const Scene5HealingOutro: React.FC = () => {
             />
           </svg>
 
-          {/* Toggle Switch Track */}
+          {/* Pure Chinese Toggle Switch Track (开 / 关) */}
           <div
             style={{
               position: "relative",
@@ -169,35 +161,32 @@ export const Scene5HealingOutro: React.FC = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              padding: "0 28px",
+              padding: "0 34px",
               boxSizing: "border-box",
             }}
           >
-            {/* Left label: visible when knob is on RIGHT (ON) */}
             <span
               style={{
-                fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 24,
+                fontFamily: SPOTLIGHT_FONTS.sans,
+                fontSize: 28,
                 fontWeight: 900,
                 color: SPOTLIGHT_COLORS.goldBright,
                 opacity: switchOff <= 0.5 ? 1 : 0,
               }}
             >
-              ON
+              开
             </span>
-            {/* Right label: visible when knob is on LEFT (OFF) */}
             <span
               style={{
-                fontFamily: SPOTLIGHT_FONTS.mono,
-                fontSize: 24,
+                fontFamily: SPOTLIGHT_FONTS.sans,
+                fontSize: 28,
                 fontWeight: 900,
                 color: SPOTLIGHT_COLORS.mintBright,
                 opacity: switchOff > 0.5 ? 1 : 0,
               }}
             >
-              OFF
+              关
             </span>
-            {/* Sliding Knob */}
             <div
               style={{
                 position: "absolute",
@@ -218,25 +207,25 @@ export const Scene5HealingOutro: React.FC = () => {
           <div
             style={{
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 25,
+              fontSize: 28,
               fontWeight: 800,
               color: SPOTLIGHT_COLORS.white,
-              letterSpacing: 1.2,
+              letterSpacing: 1.5,
               whiteSpace: "nowrap",
               textAlign: "center",
             }}
           >
-            {switchOff > 0.5 ? "已关小聚光灯 · 轻松做自己" : "关闭头顶的聚光灯"}
+            {switchOff > 0.5 ? "已关小聚光灯 · 轻松做自己" : "关小头顶的聚光灯"}
           </div>
         </div>
 
-        {/* Contrast Copy + Stamp */}
+        {/* Unified Center Resolution Copy */}
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 18,
+            gap: 22,
             textAlign: "center",
           }}
         >
@@ -244,7 +233,7 @@ export const Scene5HealingOutro: React.FC = () => {
             style={{
               opacity: line1Enter,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 36,
+              fontSize: 38,
               fontWeight: 600,
               color: SPOTLIGHT_COLORS.iceMuted,
               textDecoration: "line-through",
@@ -260,7 +249,7 @@ export const Scene5HealingOutro: React.FC = () => {
               opacity: quoteEnter,
               translate: `0px ${interpolate(quoteEnter, [0, 1], [22, 0])}px`,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 52,
+              fontSize: 54,
               fontWeight: 900,
               color: SPOTLIGHT_COLORS.goldBright,
               textShadow: "0 0 28px rgba(255, 209, 102, 0.5)",
@@ -274,13 +263,13 @@ export const Scene5HealingOutro: React.FC = () => {
             style={{
               opacity: stampProgress,
               scale: `${interpolate(stampProgress, [0, 1], [1.4, 1])}`,
-              marginTop: 6,
-              padding: "16px 48px",
-              borderRadius: 20,
+              marginTop: 8,
+              padding: "18px 54px",
+              borderRadius: 22,
               background: `linear-gradient(90deg, ${SPOTLIGHT_COLORS.gold} 0%, ${SPOTLIGHT_COLORS.goldBright} 100%)`,
               color: SPOTLIGHT_COLORS.inkDark,
               fontFamily: SPOTLIGHT_FONTS.sans,
-              fontSize: 50,
+              fontSize: 52,
               fontWeight: 900,
               letterSpacing: 10,
               boxShadow: "0 0 46px rgba(255, 209, 102, 0.6)",
@@ -294,13 +283,14 @@ export const Scene5HealingOutro: React.FC = () => {
           style={{
             opacity: ctaOpacity,
             fontFamily: SPOTLIGHT_FONTS.sans,
-            fontSize: 25,
+            fontSize: 30,
             color: SPOTLIGHT_COLORS.mintBright,
             fontWeight: 800,
-            letterSpacing: 1.2,
+            letterSpacing: 1.5,
+            textAlign: "center",
           }}
         >
-          点赞收藏 · 下次紧张时，记得把头顶的灯关小一点
+          放过自己，你远比想象中自由
         </div>
       </div>
     </AbsoluteFill>
