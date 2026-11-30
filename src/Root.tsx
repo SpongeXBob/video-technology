@@ -5,11 +5,34 @@ import voiceoverData from "./data/voiceover.json";
 import { DopamineBgmVideo } from "./DopamineBgmVideo";
 import { DopamineVideo } from "./DopamineVideo";
 import { SpotlightVideo } from "./spotlight/SpotlightVideo";
+import { WhiteBearVideo } from "./whitebear/WhiteBearVideo";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./theme";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="WhiteBearEffect"
+        component={WhiteBearVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: false,
+        }}
+      />
+      <Composition
+        id="WhiteBearEffect-SafeZoneCheck"
+        component={WhiteBearVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: true,
+        }}
+      />
       <Composition
         id="SpotlightEffect"
         component={SpotlightVideo}
