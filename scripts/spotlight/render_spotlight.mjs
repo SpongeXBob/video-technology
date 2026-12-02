@@ -5,8 +5,10 @@ import ffmpegPath from "ffmpeg-static";
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, "out");
+const VIDEOS_DIR = path.join(OUT_DIR, "videos");
 const FRAMES_DIR = path.join(OUT_DIR, "frames_spotlight");
-const FINAL_MP4 = path.join(OUT_DIR, "spotlight_effect.mp4");
+const FINAL_MP4 = path.join(VIDEOS_DIR, "spotlight_effect.mp4");
+fs.mkdirSync(VIDEOS_DIR, { recursive: true });
 const BGM_JSON = path.join(ROOT, "src", "data", "bgm_beats.json");
 const NPX_BIN = "/Users/zhangxiangyu/.local/node/bin/npx";
 

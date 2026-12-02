@@ -5,6 +5,8 @@ import voiceoverData from "./data/voiceover.json";
 import { DopamineBgmVideo } from "./DopamineBgmVideo";
 import { DopamineVideo } from "./DopamineVideo";
 import { BarnumVideo } from "./barnum/BarnumVideo";
+import { DouyinCover } from "./covers/DouyinCover";
+import { DoorwayVideo } from "./doorway/DoorwayVideo";
 import { SpotlightVideo } from "./spotlight/SpotlightVideo";
 import { WhiteBearVideo } from "./whitebear/WhiteBearVideo";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./theme";
@@ -12,6 +14,39 @@ import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./theme";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="DouyinCover"
+        component={DouyinCover}
+        durationInFrames={1}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          topic: "doorway" as const,
+        }}
+      />
+      <Composition
+        id="DoorwayEffect"
+        component={DoorwayVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: false,
+        }}
+      />
+      <Composition
+        id="DoorwayEffect-SafeZoneCheck"
+        component={DoorwayVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: true,
+        }}
+      />
       <Composition
         id="BarnumEffect"
         component={BarnumVideo}

@@ -30,5 +30,8 @@ description: >-
      --sequence --image-format=jpeg --jpeg-quality=92 --muted --concurrency=1
    ```
 2. **帧完整性校验**：遍历所有生成帧，检查文件数等于总帧数且不存在相邻帧体积骤降（`< 78%` 邻帧均值，确认 `anomalies=0`）。
-3. **音画混流编码**：使用 `ffmpeg-static` 将序列帧 + `public/audio/bgm_kaizhi.mp3` + 卡点音效合成 H.264（`-crf 18 -pix_fmt yuv420p -movflags +faststart`）与 48kHz 256k 立体声 AAC，输出至 `out/<topic>.mp4`。
-4. 导出成功后清理临时帧目录（`out/frames_<topic>` 与 `out/preview_<topic>`）。
+3. **音画混流编码**：使用 `ffmpeg-static` 将序列帧 + `public/audio/bgm_kaizhi.mp3` + 卡点音效合成 H.264（`-crf 18 -pix_fmt yuv420p -movflags +faststart`）与 48kHz 256k 立体声 AAC，输出至 `out/videos/<topic>.mp4`。
+4. **配套统一风格封面生成与质检**：
+   - 在 `src/covers/coverConfigs.ts` 中登记新主题封面配置（纯中文两行大字钩子 + 主题插画 + 主题色板），运行 `/Users/zhangxiangyu/.local/node/bin/node scripts/render_covers.mjs <topic>` 输出至 `out/covers/<topic>_cover.png`。
+   - 用 `read_file` 目视检查封面，确保在抖音主页 3:4 居中裁切框内构图居中、缩略图级大字清晰、与其他主题封面风格高度统一。
+5. 导出成功后清理临时帧目录（`out/frames_<topic>` 与 `out/preview_<topic>`）。
