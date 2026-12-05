@@ -292,5 +292,114 @@ export const CoverHeroIcon: React.FC<{ topic: CoverTopicId }> = ({ topic }) => {
           />
         </svg>
       );
+
+    case "sunkcost":
+      return (
+        <svg width={360} height={330} viewBox="0 0 360 330">
+          <defs>
+            <radialGradient id="covSunkGlow" cx="50%" cy="46%" r="52%">
+              <stop offset="0%" stopColor="#FFD166" stopOpacity={0.55} />
+              <stop offset="55%" stopColor="#FF6B7A" stopOpacity={0.28} />
+              <stop offset="100%" stopColor="#FF6B7A" stopOpacity={0} />
+            </radialGradient>
+          </defs>
+          <circle cx={180} cy={164} r={150} fill="url(#covSunkGlow)" />
+
+          {/* Underwater Zone */}
+          <rect
+            x={32}
+            y={184}
+            width={296}
+            height={120}
+            rx={28}
+            fill="rgba(96, 197, 250, 0.14)"
+          />
+          <path
+            d="M 32 184 Q 88 164 144 184 T 256 184 T 328 184"
+            fill="none"
+            stroke="#86E8FF"
+            strokeWidth={5}
+            strokeLinecap="round"
+            opacity={0.85}
+          />
+
+          {/* Top Golden Cinema Ticket (Tilted Playfully) */}
+          <g transform="translate(88, 28) rotate(-6 92 48)">
+            <rect
+              x={0}
+              y={0}
+              width={184}
+              height={96}
+              rx={18}
+              fill="#FFBE42"
+              stroke="#FFF2AA"
+              strokeWidth={5}
+            />
+            <circle cx={0} cy={48} r={11} fill="#36192C" />
+            <circle cx={184} cy={48} r={11} fill="#36192C" />
+            <text
+              x={92}
+              y={46}
+              textAnchor="middle"
+              fill="#2A1222"
+              fontSize={36}
+              fontWeight={900}
+              fontFamily='"PingFang SC", sans-serif'
+            >
+              45 元
+            </text>
+            <rect x={34} y={58} width={116} height={28} rx={10} fill="#2A1222" />
+            <text
+              x={92}
+              y={79}
+              textAnchor="middle"
+              fill="#FFF2AA"
+              fontSize={19}
+              fontWeight={900}
+              fontFamily='"PingFang SC", sans-serif'
+            >
+              烂片已核销
+            </text>
+          </g>
+
+          {/* Heavy Coral Chain Linking Ticket Down Into Water */}
+          <line
+            x1={180}
+            y1={124}
+            x2={180}
+            y2={216}
+            stroke="#FF6B7A"
+            strokeWidth={10}
+            strokeDasharray="16 10"
+            strokeLinecap="round"
+          />
+
+          {/* Sunken Coin Weight Under Water */}
+          <circle
+            cx={180}
+            cy={250}
+            r={44}
+            fill="#FFD166"
+            stroke="#FFFFFF"
+            strokeWidth={5}
+          />
+          <text
+            x={180}
+            y={266}
+            textAnchor="middle"
+            fill="#2A1222"
+            fontSize={46}
+            fontWeight={900}
+            fontFamily='"PingFang SC", sans-serif'
+          >
+            ￥
+          </text>
+
+          {/* Mint Sparkle Bubbles */}
+          <circle cx={108} cy={226} r={8} fill="#86F3CA" opacity={0.8} />
+          <circle cx={256} cy={218} r={10} fill="#86E8FF" opacity={0.75} />
+          <circle cx={238} cy={266} r={6} fill="#FFF2AA" opacity={0.8} />
+        </svg>
+      );
   }
 };

@@ -8,6 +8,7 @@ import { BarnumVideo } from "./barnum/BarnumVideo";
 import { DouyinCover } from "./covers/DouyinCover";
 import { DoorwayVideo } from "./doorway/DoorwayVideo";
 import { SpotlightVideo } from "./spotlight/SpotlightVideo";
+import { SunkCostVideo } from "./sunkcost/SunkCostVideo";
 import { WhiteBearVideo } from "./whitebear/WhiteBearVideo";
 import { VIDEO_FPS, VIDEO_HEIGHT, VIDEO_WIDTH } from "./theme";
 
@@ -22,7 +23,29 @@ export const RemotionRoot: React.FC = () => {
         width={VIDEO_WIDTH}
         height={VIDEO_HEIGHT}
         defaultProps={{
-          topic: "doorway" as const,
+          topic: "sunkcost" as const,
+        }}
+      />
+      <Composition
+        id="SunkCostEffect"
+        component={SunkCostVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: false,
+        }}
+      />
+      <Composition
+        id="SunkCostEffect-SafeZoneCheck"
+        component={SunkCostVideo}
+        durationInFrames={bgmData.totalFrames}
+        fps={VIDEO_FPS}
+        width={VIDEO_WIDTH}
+        height={VIDEO_HEIGHT}
+        defaultProps={{
+          showSafeZone: true,
         }}
       />
       <Composition

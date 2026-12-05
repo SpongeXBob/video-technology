@@ -14,6 +14,7 @@ const ALL_TOPICS = [
   { id: "whitebear", file: "whitebear_cover.png" },
   { id: "barnum", file: "barnum_cover.png" },
   { id: "doorway", file: "doorway_cover.png" },
+  { id: "sunkcost", file: "sunkcost_cover.png" },
 ];
 
 const requested = process.argv.slice(2);

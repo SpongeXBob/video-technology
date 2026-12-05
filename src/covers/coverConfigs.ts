@@ -3,7 +3,8 @@ export type CoverTopicId =
   | "spotlight"
   | "whitebear"
   | "barnum"
-  | "doorway";
+  | "doorway"
+  | "sunkcost";
 
 export interface CoverConfig {
   id: CoverTopicId;
@@ -103,6 +104,22 @@ export const COVER_CONFIGS: Record<CoverTopicId, CoverConfig> = {
     accentSoft: "rgba(255, 159, 67, 0.22)",
     accentBorder: "rgba(255, 200, 133, 0.68)",
   },
+  sunkcost: {
+    id: "sunkcost",
+    outputName: "sunkcost_cover.png",
+    seriesTag: "心理冷知识",
+    titleLine1: "明知电影超烂",
+    titleLine2: "为啥硬撑看完？",
+    stampLabel: "沉 没 成 本",
+    subHook: "别用未来给过去陪葬",
+    bgTop: "#542A44",
+    bgMid: "#422036",
+    bgBottom: "#321729",
+    auraColor: "rgba(255, 107, 122, 0.28)",
+    accent: "#FFA8B2",
+    accentSoft: "rgba(255, 107, 122, 0.22)",
+    accentBorder: "rgba(255, 168, 178, 0.68)",
+  },
 };
 
 export const ALL_COVER_IDS: CoverTopicId[] = [
@@ -111,4 +128,5 @@ export const ALL_COVER_IDS: CoverTopicId[] = [
   "whitebear",
   "barnum",
   "doorway",
+  "sunkcost",
 ];
